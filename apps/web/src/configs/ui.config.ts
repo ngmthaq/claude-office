@@ -133,6 +133,7 @@ export const USAGE_LIMIT_TEXT = {
   used: 'used',
   titleAt: '5-hour limit resets at',
   titleDefault: '5-hour usage limit',
+  noData: 'No data',
 } as const;
 
 export const CODE_VIEWER_TEXT = {

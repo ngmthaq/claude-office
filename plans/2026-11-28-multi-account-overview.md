@@ -3,7 +3,7 @@
 - **Source:** Pasted text
 - **Type:** epic
 - **Created:** 2026-11-28
-- **Stories:** 6 · **Total Points:** 26 · **Done:** 2 · **In progress:** 3 · **Not started:** 1
+- **Stories:** 6 · **Total Points:** 26 · **Done:** 2 · **In progress:** 4 · **Not started:** 0
 
 ## Summary
 
@@ -32,7 +32,7 @@ The user has more than one Claude account, for example an enterprise account for
 | S3  | Log in and log out per account         | [Doc](./2026-11-28-login-logout-per-account-story.md)      | 5      | S1, S2     | —      | 🚧 In progress |
 | S4  | Switch account and run sessions on it  | [Doc](./2026-11-28-switch-account-run-sessions-story.md)   | 8      | S1, S2     | —      | 🚧 In progress |
 | S5  | History per account                    | [Doc](./2026-11-28-history-per-account-story.md)           | 3      | S4         | —      | 🚧 In progress |
-| S6  | Usage limit per account                | [Doc](./2026-11-28-usage-limit-per-account-story.md)       | 2      | S4         | —      | ⬜ Not started |
+| S6  | Usage limit per account                | [Doc](./2026-11-28-usage-limit-per-account-story.md)       | 2      | S4         | —      | 🚧 In progress |
 
 **Status legend:** ⬜ Not started · 🚧 In progress · ✅ Done
 

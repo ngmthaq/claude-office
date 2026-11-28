@@ -538,7 +538,7 @@ export class SessionService {
           continue;
         }
         if (message.type === 'rate_limit_event') {
-          this.usageLimitService.fromRateLimitEvent(message.rate_limit_info);
+          this.usageLimitService.fromRateLimitEvent(session.accountId, message.rate_limit_info);
           this.emitFallback(session, message);
           continue;
         }
@@ -568,7 +568,8 @@ export class SessionService {
             this.setBusy(session, false);
             void this.sessionInfoService.refreshContext(session);
             void this.sessionInfoService.refreshWorkspace(session);
-            if (session.query) void this.usageLimitService.refresh(session.query);
+            if (session.query)
+              void this.usageLimitService.refresh(session.accountId, session.query);
           }
         }
         this.syncBackgroundTasks(session, message);

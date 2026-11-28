@@ -70,16 +70,26 @@ export async function registerWsRoute(
   eventBusService.onArchivedChanged(() =>
     WsSendUtil.broadcast(sockets, { type: 'archived', rooms: roomService.listArchived() }),
   );
-  eventBusService.onAccountsChanged(() =>
-    WsSendUtil.broadcast(sockets, { type: 'accounts', accounts: accountService.list() }),
-  );
+  const activeLimit = () => {
+    const activeId = accountService.activeId();
+    return activeId ? usageLimitService.current(activeId) : null;
+  };
+
+  eventBusService.onAccountsChanged(() => {
+    WsSendUtil.broadcast(sockets, { type: 'accounts', accounts: accountService.list() });
+    WsSendUtil.broadcast(sockets, { type: 'usage_limit', limit: activeLimit() });
+  });
   eventBusService.onAccountStatusChanged(() =>
     WsSendUtil.broadcast(sockets, { type: 'account_status', statuses: accountAuthService.list() }),
   );
 
-  eventBusService.onUsageLimitChanged(() => {
-    const limit = usageLimitService.current();
-    if (limit) WsSendUtil.broadcast(sockets, { type: 'usage_limit', limit });
+  eventBusService.onUsageLimitChanged((accountId) => {
+    if (accountId === accountService.activeId()) {
+      WsSendUtil.broadcast(sockets, {
+        type: 'usage_limit',
+        limit: usageLimitService.current(accountId),
+      });
+    }
   });
 
   app.get(
@@ -93,8 +103,7 @@ export async function registerWsRoute(
         WsSendUtil.send(socket, { type: 'sessions', rooms: sessionService.list() });
         WsSendUtil.send(socket, { type: 'accounts', accounts: accountService.list() });
         WsSendUtil.send(socket, { type: 'account_status', statuses: accountAuthService.list() });
-        const limit = usageLimitService.current();
-        if (limit) WsSendUtil.send(socket, { type: 'usage_limit', limit });
+        WsSendUtil.send(socket, { type: 'usage_limit', limit: activeLimit() });
       } catch (error) {
         log.error({ err: error }, 'failed to send hello');
       }

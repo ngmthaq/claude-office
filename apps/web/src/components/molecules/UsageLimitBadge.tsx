@@ -31,7 +31,7 @@ export function UsageLimitBadge({ utilization, resetsAt, now }: UsageLimitBadgeP
   return (
     <span className="small text-body-secondary align-self-center text-nowrap me-3" title={title}>
       <i className="bi bi-hourglass-split me-1" aria-hidden="true" />
-      {parts.join(' · ')}
+      {parts.length > 0 ? parts.join(' · ') : USAGE_LIMIT_TEXT.noData}
     </span>
   );
 }

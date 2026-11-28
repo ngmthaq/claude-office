@@ -23,6 +23,10 @@ export class AccountService {
     private readonly log: FastifyBaseLogger,
   ) {}
 
+  activeId(): string | undefined {
+    return this.accountRepository.getActive()?.id;
+  }
+
   list(): Account[] {
     return this.accountRepository.list();
   }

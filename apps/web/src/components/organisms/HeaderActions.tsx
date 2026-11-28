@@ -24,13 +24,14 @@ export function HeaderActions() {
 
   const limit = useUsageLimitStore((state) => state.limit);
   const now = useNow(60_000);
-  const showLimit = limit !== null && (limit.utilization !== null || limit.resetsAt !== null);
 
   return (
     <div className="ms-auto d-flex gap-2">
-      {showLimit && (
-        <UsageLimitBadge utilization={limit.utilization} resetsAt={limit.resetsAt} now={now} />
-      )}
+      <UsageLimitBadge
+        utilization={limit?.utilization ?? null}
+        resetsAt={limit?.resetsAt ?? null}
+        now={now}
+      />
       <IconButton
         icon="plus-lg"
         label="New session"
