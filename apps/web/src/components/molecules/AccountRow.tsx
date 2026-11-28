@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Badge from 'react-bootstrap/Badge';
-import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import ListGroup from 'react-bootstrap/ListGroup';
 import { ExternalLink } from '@/components/atoms/ExternalLink';
+import { IconButton } from '@/components/atoms/IconButton';
 import { ACCOUNT_NAME_MAX, type Account, type AccountStatus } from '@claude-office/shared';
 
 type AccountRowProps = {
@@ -104,47 +104,40 @@ export function AccountRow({
       <div className="d-flex gap-2">
         {editing ? (
           <>
-            <Button
+            <IconButton
+              icon="check-lg"
+              label="Save"
               variant="primary"
-              size="sm"
               disabled={disabled || draft.trim() === ''}
               onClick={save}
-            >
-              Save
-            </Button>
-            <Button variant="outline-secondary" size="sm" onClick={() => setEditing(false)}>
-              Cancel
-            </Button>
+            />
+            <IconButton icon="x-lg" label="Cancel" onClick={() => setEditing(false)} />
           </>
         ) : (
-          <Button variant="outline-secondary" size="sm" disabled={disabled} onClick={startEdit}>
-            Rename
-          </Button>
+          <IconButton icon="pencil" label="Rename" disabled={disabled} onClick={startEdit} />
         )}
         {!editing && state === 'logging_in' && (
-          <Button variant="outline-secondary" size="sm" onClick={() => onCancelLogin(account.id)}>
-            Cancel
-          </Button>
+          <IconButton icon="x-lg" label="Cancel login" onClick={() => onCancelLogin(account.id)} />
         )}
         {!editing && state === 'logged_in' && (
-          <Button variant="outline-secondary" size="sm" onClick={() => onLogout(account)}>
-            Log out
-          </Button>
+          <IconButton icon="box-arrow-right" label="Log out" onClick={() => onLogout(account)} />
         )}
         {!editing && (state === 'logged_out' || state === 'unknown') && (
-          <Button variant="outline-primary" size="sm" onClick={() => onLogin(account.id)}>
-            Log in
-          </Button>
+          <IconButton
+            icon="box-arrow-in-right"
+            label="Log in"
+            variant="outline-primary"
+            onClick={() => onLogin(account.id)}
+          />
         )}
         {!account.isDefault && !editing && (
-          <Button
+          <IconButton
+            icon="trash"
+            label="Remove"
             variant="outline-danger"
-            size="sm"
             disabled={disabled || state === 'logging_in'}
             onClick={() => onRemove(account)}
-          >
-            Remove
-          </Button>
+          />
         )}
       </div>
     </ListGroup.Item>

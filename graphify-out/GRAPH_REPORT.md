@@ -1,24 +1,24 @@
 # Graph Report - claude-office  (2026-11-28)
 
 ## Corpus Check
-- 516 files · ~192,290 words
+- 527 files · ~200,707 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: .css 13, (none) 5)
 
 ## Summary
-- 3597 nodes · 7088 edges · 242 communities (230 shown, 12 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 795 edges (avg confidence: 0.92)
+- 3698 nodes · 7199 edges · 249 communities (242 shown, 7 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 815 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6532cff6`
+- Built from commit: `c3cb28a1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- attachment.service.ts
+- ui.config.ts
 - Execution Workflow
-- MessageList.tsx
+- OfficePage.tsx
 - package.json
 - main.ts
 - react
@@ -38,7 +38,7 @@
 - SessionService
 - server-event.ts
 - HeaderActions.tsx
-- IconButton
+- Title: Plan — Use a toggle button with a tooltip for the floor control
 - pull-request-template.md
 - Pull Request
 - S2 — App foundation
@@ -86,15 +86,15 @@
 - Step 2 — Find the Target PR
 - Title: Plan — Live result card title from the sub-agent description
 - settings.json
-- ui.config.ts
+- git.repository.ts
 - Title: Plan — Draw empty slots as vacant offices
-- Title: Plan: close other panels when sub-agent details open
+- .errorName
 - CameraController
 - S6 — Resume an old session
 - shared/tsconfig.json
 - cli.config.ts
 - Title: Plan — Stack Send, Stop, and mode buttons in one column
-- .switch
+- .doResume
 - account-auth.service.ts
 - Title: Plan — Full-width chat messages when "Show floor" is off
 - Title: Plan — Clean up files not needed by the app
@@ -106,14 +106,14 @@
 - Title: Plan — Muted text for closed rooms in the sidebar
 - resume-result.dto.ts
 - commands.ts
-- Task List
+- SubagentTranscriptRepository
 - session.service.ts
 - RoomSummary
-- .loadClosedRooms
+- RoomRepository
 - Title: Plan — Header uses the Claude Code orange as its accent
 - chat-item.dto.ts
 - party-mode/SKILL.md
-- PermissionService
+- Title: Plan — Permission mode picker (auto edit) in the chat input bar
 - RoomView
 - Title: Web Test Plan — Sort rooms by creation date by default
 - Vulnerable Package Watchlist
@@ -140,31 +140,31 @@
 - RoomEvent
 - BackgroundTasksPill.tsx
 - history.repository.ts
-- Title: Plan — Attach files to a chat message (no history)
+- IconButton
 - SECURITY_SCANNER/ENTRY_POINT.md
 - .mapPeerText
 - Title: Web Test Report — Keep the chat draft and question answers for each room
 - useSessionsStore.ts
 - web-test/SKILL.md
 - OfficePage.tsx
-- SessionInfoPanel.tsx
+- Title: Plan — S3 Start a session and chat
 - web/package.json
 - Title: Web Test Report — Live result card (after ws-client fix)
 - Title: Plan — Fix the squeezed prompt box in sub-agent details
-- AskUserQuestionCard.tsx
+- Title: Plan — Autocomplete for `/` commands and `@` files in the chat box
 - Authentication & Access Control
 - Title: Plan — Fix code viewer diff layout and diff editor unmount error
 - Graphify Setup
 - S1 — Spike findings: multi-account check
 - Title: Plan — Add space between the Prompt box and "Tool calls"
-- .doResume
+- Title: Plan — Publish claude-office as the `@ngmthaq20/claude-office` npm CLI
 - AccountsDialog
 - Title: Plan — S2 App foundation
 - Title: Plan — S1 Spike: multi-account check
-- Title: Plan — Add a switch to show or hide the office floor
-- GitRepository
+- Title: Plan — Fix code viewer first click, tree scrollbar, and move toolbar buttons
+- FolderRepository
 - Title: Plan — Remove right corridor, fill room gaps, speed up sub-agents
-- SdkEventContentUtil
+- Title: Web Test Plan — S3 Log in and log out per account
 - S5 — History per account
 - Step 1 — Project Overview
 - Title: Web Test Plan — Live result card title (debug log run)
@@ -182,7 +182,7 @@
 - Title: Web Test Plan — Re-run live sub-agent result card
 - HistoryRepository
 - Title: Web Test Plan — Sub-agent label size, bubble layer, and stacked Send/Stop
-- Title: Plan — Smaller sub-agent name and message bubbles on top
+- Title: Web Test Report — S3 Log in and log out per account
 - S2 — Manage accounts
 - Title: Plan — Agent text messages disappear from the chat panel when "Show floor" is off
 - Title: Web Test Report — Sub-agent label size, bubble layer, and stacked Send/Stop
@@ -191,7 +191,7 @@
 - Title: Web Test Plan — Re-check sub-agent labels on the top layer
 - NewSessionDialog.tsx
 - Title: Web Test Report — Read-only code viewer
-- ChatInput.tsx
+- Title: Web Test Plan — S4 Switch account and run sessions on it
 - Title: Web Test Report — Re-check sub-agent labels on the top layer
 - Title: Web Test Report — AskUserQuestion stepper card
 - Title: Web Test Plan — Header orange accent and text CTAs in modals and cards
@@ -207,7 +207,7 @@
 - S4 — Switch account and run sessions on it
 - Title: Plan — S3 Log in and log out per account
 - Step 10 — Offer to Post Review (File + Line Comments)
-- catalog.service.ts
+- Title: Web Test Plan — S5 History per account and S6 Usage limit per account
 - S6 — Usage limit per account
 - Step 7 — Summary Report to User
 - MessageList.tsx
@@ -220,8 +220,8 @@
 - Title: Web Test Plan — Keep the chat draft and question answers for each room
 - Title: Web Test Plan — Attach files to a chat message
 - Title: Web Test Report — Attach files to a chat message
-- Files in Scope
-- AttachmentUtil
+- PermissionService
+- AskUserQuestionCard
 - Title: Web Test Report — Keep the chat draft and question answers for each room (re-run)
 - Title: Web Test Plan — Full-width chat when "Show floor" is off (issue #7)
 - Title: Plan — Remove Rename from the chat header menu
@@ -232,7 +232,7 @@
 - Coding Conventions
 - Account
 - Title: Web Test Plan — AskUserQuestion stepper card
-- .errorName
+- .notifyChanged
 - Title: Web Test Report — Agent text shows in the chat when "Show floor" is off (issue #10)
 - Phase 6 — Create Tickets
 - Data Handling
@@ -240,35 +240,44 @@
 - Task List
 - Title: Web Test Plan — Web app after the layered refactor
 - Vulnerability Categories
-- Title: Web Test Plan — Stop chat auto-scroll from pulling the user down
+- Title: Web Test Plan — Background tasks sign (issue #9)
 - Phase 5 — Generate Docs
 - subagent-finished.ts
 - Title: Plan — Stop chat auto-scroll from pulling the user down
 - devDependencies
 - history.ts
-- folders.ts
+- Title: Web Test Plan — S2 Manage accounts
 - account.ts
 - scripts
 - events/usage-limit.ts
 - step-6-test-report.md
-- EventContentUtil
-- Title: Plan — Codebase cleanup
+- Title: Web Test Report — S2 Manage accounts
+- Title: Web Test Report — Re-run live sub-agent result card
+- Title: Plan — Session info panel: center rows, remove copy and progress bar
+- Title: Web Test Plan — Stop chat auto-scroll from pulling the user down
 - events/account-status.ts
+- Title: Web Test Report — Background tasks sign (issue #9)
+- Title: Plan — S5 History per account
+- Title: Web Test Report — S4 Switch account and run sessions on it
 - archived.ts
+- Title: Web Test Report — S5 History per account and S6 Usage limit per account
+- vite.config.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `SessionService` - 53 edges
-2. `Session` - 49 edges
+2. `Session` - 50 edges
 3. `main()` - 43 edges
 4. `RoomEvent` - 43 edges
 5. `ClientEvent` - 42 edges
 6. `ChatPanel()` - 41 edges
 7. `RoomView` - 40 edges
-8. `SdkEventMapperService` - 37 edges
-9. `EventBusService` - 36 edges
-10. `react` - 36 edges
+8. `IconButton()` - 39 edges
+9. `SdkEventMapperService` - 37 edges
+10. `EventBusService` - 36 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Code style per layer` --references--> `parseRoomRow()`  [INFERRED]
+  plans/2026-11-06-14-13-38-server-layered-structure.md → apps/server/src/dtos/room-row.dto.ts
 - `Task List` --references--> `FileListing`  [INFERRED]
   plans/2026-11-13-09-29-40-codebase-cleanup.md → apps/server/src/repositories/file.repository.ts
 - `Task List` --references--> `TextResult`  [INFERRED]
@@ -277,45 +286,43 @@
   plans/2026-11-13-09-29-40-codebase-cleanup.md → apps/server/src/repositories/git.repository.ts
 - `Task List` --references--> `HeadContent`  [INFERRED]
   plans/2026-11-13-09-29-40-codebase-cleanup.md → apps/server/src/repositories/git.repository.ts
-- `Server layers` --references--> `Session`  [INFERRED]
-  .claude/references/CODING_CONVENTIONS.md → apps/server/src/repositories/session-store.repository.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (242 total, 12 thin omitted)
+## Communities (249 total, 7 thin omitted)
 
-### Community 0 - "attachment.service.ts"
-Cohesion: 0.10
-Nodes (17): ATTACHED_FILE_TAG, Checked, ContentBlock, PrepareResult, ATTACHMENT_RESIZE, ResizedImage, SessionSendEvent, SessionSendEventSchema (+9 more)
+### Community 0 - "ui.config.ts"
+Cohesion: 0.07
+Nodes (36): Checked, ContentBlock, PrepareResult, ICON_BY_KIND, ChatInputProps, ATTACHMENT_ACCEPT, ATTACHMENT_RESIZE, ATTACHMENT_SEND_TIMEOUT_MS (+28 more)
 
 ### Community 1 - "Execution Workflow"
 Cohesion: 0.18
 Nodes (11): Execution Workflow, Step 10 — Propose Patches, Step 1 — Find the Scope and Look Around, Step 2 — Dependency Audit (SCA), Step 3 — Secrets & Exposure Scan, Step 4 — Static Analysis (SAST), Step 5 — Vulnerability Deep Scan, Step 6 — AI / LLM Security (+3 more)
 
-### Community 3 - "MessageList.tsx"
-Cohesion: 0.10
-Nodes (21): peerDetail(), PeerMessageCard(), SubagentCard(), Task List, Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions (+13 more)
+### Community 3 - "OfficePage.tsx"
+Cohesion: 0.13
+Nodes (17): ChatResizeHandle(), ChatResizeHandleProps, ConnectionBadge(), ConnectionBadgeProps, AccountNamePrompt(), OfficePage(), AppLayout(), FLOOR_VISIBLE_STORAGE_KEY (+9 more)
 
 ### Community 4 - "package.json"
 Cohesion: 0.05
 Nodes (40): devDependencies, eslint, @eslint/js, eslint-plugin-react-hooks, globals, husky, prettier, typescript (+32 more)
 
 ### Community 5 - "main.ts"
-Cohesion: 0.07
-Nodes (30): ALLOWED_ORIGINS, DATA_DIR, findServerRoot(), HOME_DIR, HOST, IS_PRODUCTION, LOG_LEVEL, LOG_LEVELS (+22 more)
+Cohesion: 0.08
+Nodes (27): ALLOWED_ORIGINS, DATA_DIR, findServerRoot(), HOST, IS_PRODUCTION, LOG_LEVEL, LOG_LEVELS, LogLevel (+19 more)
 
 ### Community 6 - "react"
-Cohesion: 0.15
-Nodes (12): AccountRow(), AccountRowProps, StatusLine(), AccountSwitcher(), statusLine(), AutocompletePopupProps, CloseConfirmDialogProps, AccountsState (+4 more)
+Cohesion: 0.16
+Nodes (10): AccountRow(), AccountRowProps, StatusLine(), AccountSwitcher(), statusLine(), CloseConfirmDialogProps, AccountsState, useAccountsStore (+2 more)
 
 ### Community 7 - "SessionList.tsx"
 Cohesion: 0.07
-Nodes (34): BackgroundTasksBadge(), BackgroundTasksBadgeProps, CloseConfirmDialog(), Confirming, RoomAction, RoomActionsMenu(), request(), send() (+26 more)
+Nodes (35): BackgroundTasksBadge(), BackgroundTasksBadgeProps, CloseConfirmDialog(), Confirming, RoomAction, RoomActionsMenu(), request(), send() (+27 more)
 
 ### Community 8 - "events/index.ts"
 Cohesion: 0.05
-Nodes (46): AccountListEvent, AccountListEventSchema, AccountLoginEvent, AccountLoginEventSchema, AccountLoginCancelEvent, AccountLoginCancelEventSchema, AccountLogoutEvent, AccountLogoutEventSchema (+38 more)
+Nodes (44): AccountListEvent, AccountListEventSchema, AccountLoginEvent, AccountLoginEventSchema, AccountLoginCancelEvent, AccountLoginCancelEventSchema, AccountLogoutEvent, AccountLogoutEventSchema (+36 more)
 
 ### Community 9 - "Tester"
 Cohesion: 0.12
@@ -350,8 +357,8 @@ Cohesion: 0.07
 Nodes (22): AGENT RULES, CLAUDE, CODING CONVENTIONS, graphify, graphify, PROJECT OVERVIEW, AGENT RULES, DO (+14 more)
 
 ### Community 17 - "ChatPanel.tsx"
-Cohesion: 0.22
-Nodes (12): McpRow(), McpStatusPanel(), McpStatusPanelProps, PanelBody(), McpRoomStatus, McpRoomStatusSchema, McpStatus, useMcpStatus() (+4 more)
+Cohesion: 0.07
+Nodes (38): McpRow(), McpStatusPanel(), McpStatusPanelProps, PanelBody(), Row(), RowProps, SessionInfoPanel(), SessionInfoPanelProps (+30 more)
 
 ### Community 18 - "Developer"
 Cohesion: 0.18
@@ -362,20 +369,20 @@ Cohesion: 0.18
 Nodes (8): AAA — Arrange, Act, Assert, Common Violations, Rules, Shared Arrange, Test Naming, The Pattern, Step 5 — Load Guides, Step 8 — Apply AAA Testing Review
 
 ### Community 20 - "SessionService"
-Cohesion: 0.22
-Nodes (4): Session, SessionService, Files in Scope, Task List
+Cohesion: 0.24
+Nodes (4): Session, SessionService, Files in Scope, Approach Summary / Goal
 
 ### Community 21 - "server-event.ts"
 Cohesion: 0.06
-Nodes (38): AssistantTextEvent, AssistantTextEventSchema, AuthErrorEvent, AuthErrorEventSchema, CodeFileEventSchema, CodeTreeEventSchema, FilesEventSchema, HelloEventSchema (+30 more)
+Nodes (38): AssistantTextEvent, AssistantTextEventSchema, AuthErrorEvent, AuthErrorEventSchema, CodeTreeEventSchema, ErrorEventSchema, FilesEventSchema, HelloEventSchema (+30 more)
 
 ### Community 22 - "HeaderActions.tsx"
-Cohesion: 0.11
-Nodes (19): UsageLimitBadge(), UsageLimitBadgeProps, ArchivedDialog(), HeaderActions(), USAGE_LIMIT_TEXT, useNow(), ArchivedState, useArchivedStore (+11 more)
+Cohesion: 0.09
+Nodes (25): UsageLimitBadge(), UsageLimitBadgeProps, ArchivedDialog(), HeaderActions(), FLOOR_TEXT, USAGE_LIMIT_TEXT, buildWsUrl(), INITIAL_BACKOFF_MS (+17 more)
 
-### Community 23 - "IconButton"
-Cohesion: 0.08
-Nodes (25): IconButton(), Approach Summary / Goal, Files in Scope, Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Task List, Title: Plan — Session info panel: center rows, remove copy and progress bar (+17 more)
+### Community 23 - "Title: Plan — Use a toggle button with a tooltip for the floor control"
+Cohesion: 0.20
+Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
 ### Community 24 - "pull-request-template.md"
 Cohesion: 0.20
@@ -391,11 +398,11 @@ Nodes (10): Acceptance Criteria, Estimate, Functional Requirements, Goal, Non-Fu
 
 ### Community 27 - "models/index.ts"
 Cohesion: 0.09
-Nodes (20): McpStatusEvent, McpStatusEventSchema, RoomPermissionModeEvent, RoomPermissionModeEventSchema, SessionStartedEvent, SessionStartedEventSchema, SessionStateEvent, SessionStateEventSchema (+12 more)
+Nodes (19): McpStatusListSchema, McpStatusEvent, McpStatusEventSchema, RoomPermissionModeEvent, RoomPermissionModeEventSchema, RoomRenameEvent, RoomRenameEventSchema, SessionStateEventSchema (+11 more)
 
 ### Community 28 - "AccountRepository"
-Cohesion: 0.14
-Nodes (4): parseAccountRow(), AccountRepository, AccountService, Approach Summary / Goal
+Cohesion: 0.11
+Nodes (13): HOME_DIR, parseAccountRow(), AccountRepository, AccountService, fail(), Account, Approach Summary / Goal, Functional Requirements (+5 more)
 
 ### Community 29 - "useChatResize.ts"
 Cohesion: 0.19
@@ -446,12 +453,12 @@ Cohesion: 0.16
 Nodes (10): LobbyView, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+2 more)
 
 ### Community 41 - "SessionInfoService"
-Cohesion: 0.09
-Nodes (21): SessionInfoService, SessionInfo, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions (+13 more)
+Cohesion: 0.18
+Nodes (10): SessionInfoService, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+2 more)
 
 ### Community 42 - "src/index.ts"
-Cohesion: 0.22
-Nodes (9): HeadResult, FileController, FolderController, HistoryController, PermissionController, SystemController, FolderRepository, ErrorUtil (+1 more)
+Cohesion: 0.27
+Nodes (6): HeadResult, FileController, HistoryController, SystemController, ErrorUtil, WsSendUtil
 
 ### Community 44 - "Step 1 — Brainstorming (Root Agent)"
 Cohesion: 0.25
@@ -470,8 +477,8 @@ Cohesion: 0.35
 Nodes (11): parseClientEvent(), ParseFailure, ParseResult, parseWith(), readEventType(), safeJsonParse(), parseServerEvent(), Functional Requirements (+3 more)
 
 ### Community 48 - "version.js"
-Cohesion: 0.11
-Nodes (32): Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — Session info strip: small fixes + GitLab MR support, Approach Summary / Goal, Files in Scope (+24 more)
+Cohesion: 0.07
+Nodes (36): GitRepository, GitProvider, Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+28 more)
 
 ### Community 49 - "Step 6 — Review (Root Agent)"
 Cohesion: 0.29
@@ -538,8 +545,8 @@ Cohesion: 0.40
 Nodes (4): Check out the PR branch first, Hand the triage list to party-mode, Pass-through rules, Step 5 — Resolve via Party-Mode
 
 ### Community 66 - "useSessionsStore"
-Cohesion: 0.14
-Nodes (17): buildTree(), FileTree(), FileTreeProps, TreeNode, CodeEditorView, CodeViewerDialog(), Placeholder(), UNAVAILABLE_TEXT (+9 more)
+Cohesion: 0.17
+Nodes (15): buildTree(), FileTree(), CodeEditorView, CodeViewerDialog(), Placeholder(), UNAVAILABLE_TEXT, CODE_VIEWER_TEXT, useCodeViewerRefresh() (+7 more)
 
 ### Community 67 - "Step 3 — Fetch the Code Diff"
 Cohesion: 0.40
@@ -550,24 +557,24 @@ Cohesion: 0.40
 Nodes (5): Step 2 — Find the Target PR, Using MCP, Using the browser, Using the CLI, What to get from the PR
 
 ### Community 69 - "Title: Plan — Live result card title from the sub-agent description"
-Cohesion: 0.21
-Nodes (9): SubagentState, Approach Summary / Goal, Files in Scope, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
+Cohesion: 0.13
+Nodes (13): SubagentState, TaskNotificationUtil, Task List, TC-07 — Live result shows a card, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements (+5 more)
 
 ### Community 70 - "settings.json"
 Cohesion: 0.50
 Nodes (3): hooks, PreToolUse, $schema
 
-### Community 71 - "ui.config.ts"
-Cohesion: 0.11
-Nodes (19): PeerMessageCardProps, SubagentCardProps, AUTO_SCROLL_AT_END_TOLERANCE_PX, AUTO_SCROLL_BOTTOM_THRESHOLD_PX, FLOOR_TEXT, INTERNAL_ITEMS_KEEP_MAX, MCP_STATUS_BG, MCP_STATUS_LABEL (+11 more)
+### Community 71 - "git.repository.ts"
+Cohesion: 0.12
+Nodes (14): GH_TIMEOUT_MS, GIT_HOST_PROVIDERS, GIT_TIMEOUT_MS, GLAB_TIMEOUT_MS, CODE_VIEWER_MAX_FILE_BYTES, FileListing, FileUnavailable, TextResult (+6 more)
 
 ### Community 72 - "Title: Plan — Draw empty slots as vacant offices"
 Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
-### Community 73 - "Title: Plan: close other panels when sub-agent details open"
-Cohesion: 0.25
-Nodes (7): Approach Summary / Goal, Files in Scope, Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Task List, Title: Plan: close other panels when sub-agent details open
+### Community 73 - ".errorName"
+Cohesion: 0.18
+Nodes (3): InputQueue, Files in Scope, Risks & Assumptions
 
 ### Community 74 - "CameraController"
 Cohesion: 0.15
@@ -589,12 +596,12 @@ Nodes (31): [command, ...args], run(), installCommand(), openCommand(), shouldDe
 Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
-### Community 79 - ".switch"
+### Community 79 - ".doResume"
 Cohesion: 0.11
-Nodes (10): fail(), Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+2 more)
+Nodes (11): ResumeResult, Files in Scope, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+3 more)
 
 ### Community 80 - "account-auth.service.ts"
-Cohesion: 0.13
+Cohesion: 0.11
 Nodes (13): AUTH_KILL_GRACE_MS, AUTH_LOGIN_TIMEOUT_MS, AUTH_LOGOUT_TIMEOUT_MS, AUTH_STATUS_TIMEOUT_MS, AccountResult, ClaudeCliHandle, ClaudeCliOptions, ClaudeCliResult (+5 more)
 
 ### Community 81 - "Title: Plan — Full-width chat messages when "Show floor" is off"
@@ -630,40 +637,48 @@ Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
 ### Community 89 - "resume-result.dto.ts"
-Cohesion: 0.27
-Nodes (6): FolderErrorCode, FolderErrorCodeSchema, ResumeErrorCodeSchema, ResumeResultSchema, StartResult, StartResultSchema
+Cohesion: 0.15
+Nodes (11): FolderErrorCode, FolderErrorCodeSchema, ResumeErrorCodeSchema, ResumeResultSchema, StartResult, StartResultSchema, SessionStartedEvent, SessionStartedEventSchema (+3 more)
 
 ### Community 90 - "commands.ts"
-Cohesion: 0.15
-Nodes (12): CodeFileEvent, CommandsEvent, CommandsEventSchema, CommandsListEvent, CommandsListEventSchema, FilesEvent, FilesListEvent, FilesListEventSchema (+4 more)
+Cohesion: 0.13
+Nodes (14): CodeFileEventSchema, CommandsEvent, CommandsEventSchema, CommandsListEvent, FilesEvent, FilesListEvent, FilesListEventSchema, FoldersEventSchema (+6 more)
 
-### Community 91 - "Task List"
-Cohesion: 0.08
-Nodes (23): TaskNotificationUtil, ReportStatus, ReportStatusUtil, ReportStatusValue, Task List, Blocked / Skipped, Console and Network Problems, Failures (+15 more)
+### Community 91 - "SubagentTranscriptRepository"
+Cohesion: 0.11
+Nodes (16): SubagentTranscriptRepository, ReportStatus, ReportStatusUtil, ReportStatusValue, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements (+8 more)
 
 ### Community 92 - "session.service.ts"
-Cohesion: 0.11
-Nodes (15): ROOM_EVENT_BUFFER_MAX, ASK_IN_CHAT_MESSAGE, ASK_IN_CHAT_TOOLS, PERMISSION_DENY_MESSAGE, QUESTION_SKIPPED_MESSAGE, SDK_EXTRA_ARGS, SETTING_SOURCES, AccountRowSchema (+7 more)
+Cohesion: 0.14
+Nodes (12): ROOM_EVENT_BUFFER_MAX, AccountRowSchema, RawAccountRow, RawRoomRow, RoomRowSchema, DEFAULT_ACCOUNT_ID, LoadSkipped, SessionMapperUtil (+4 more)
 
 ### Community 93 - "RoomSummary"
 Cohesion: 0.07
 Nodes (28): RoomSummary, Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+20 more)
 
-### Community 94 - ".loadClosedRooms"
-Cohesion: 0.11
-Nodes (16): Approach Summary / Goal, Files in Scope, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List, Title: Plan — S7 Stop and close (+8 more)
+### Community 94 - "RoomRepository"
+Cohesion: 0.09
+Nodes (17): parseRoomRow(), RoomRow, RoomRepository, ArchivedRoom, Files in Scope, Approach Summary / Goal, Files in Scope, Functional Requirements (+9 more)
 
 ### Community 95 - "Title: Plan — Header uses the Claude Code orange as its accent"
 Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
 ### Community 96 - "chat-item.dto.ts"
-Cohesion: 0.12
-Nodes (13): ToolCardProps, ToolStatus, TOOL_STATUS_BG, ChatItem, ChatItemSchema, SubagentItemSchema, SubagentTool, SubagentToolSchema (+5 more)
+Cohesion: 0.10
+Nodes (17): SubagentCardProps, ToolCardProps, ToolStatus, SUBAGENT_STATUS_BG, TOOL_STATUS_BG, ChatItem, ChatItemSchema, SubagentItem (+9 more)
 
 ### Community 97 - "party-mode/SKILL.md"
 Cohesion: 0.11
 Nodes (13): DRY — Don't Repeat Yourself, DRY Rules, KISS — Keep It Simple, Stupid, KISS Rules, Separation of Concerns, SoC Rules, Approved, Cancels / Aborts (+5 more)
+
+### Community 98 - "Title: Plan — Permission mode picker (auto edit) in the chat input bar"
+Cohesion: 0.22
+Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
+
+### Community 99 - "RoomView"
+Cohesion: 0.11
+Nodes (10): RoomView, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+2 more)
 
 ### Community 100 - "Title: Web Test Plan — Sort rooms by creation date by default"
 Cohesion: 0.22
@@ -678,8 +693,8 @@ Cohesion: 0.33
 Nodes (6): AI / LLM Security, Data Leakage via Prompts, Indirect Prompt Injection (RAG / Agentic), Insecure Tool Use, Model & Infrastructure Basics, Prompt Injection (CWE-1336)
 
 ### Community 103 - "AskUserQuestionCard.tsx"
-Cohesion: 0.09
-Nodes (25): AskUserQuestionCard(), goTo(), renderStepper(), selectionAt(), update(), AskUserQuestion, AskUserQuestionSelection, AskUserQuestionUtil (+17 more)
+Cohesion: 0.07
+Nodes (35): AskUserQuestionCardProps, EMPTY_SELECTION, PermissionCardProps, PERMISSION_STATUS_BG, PERMISSION_STATUS_LABELS, AskUserQuestion, AskUserQuestionInputSchema, AskUserQuestionSchema (+27 more)
 
 ### Community 104 - "ServerEvent"
 Cohesion: 0.24
@@ -690,8 +705,8 @@ Cohesion: 0.22
 Nodes (8): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Notes, Result Summary, Test Results, Title: Web Test Report — Sort rooms by creation date by default
 
 ### Community 106 - ".build"
-Cohesion: 0.05
-Nodes (36): Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List, Title: Plan — Autocomplete for `/` commands and `@` files in the chat box (+28 more)
+Cohesion: 0.11
+Nodes (19): Approach Summary / Goal, Files in Scope, Non-Functional Requirements, Open Questions / Blockers, Plan add-on (approved) — Main actions icon-only, Risks & Assumptions, Status, Task List (+11 more)
 
 ### Community 107 - "Secret Patterns"
 Cohesion: 0.40
@@ -726,48 +741,48 @@ Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
 ### Community 115 - "ws-client.service.ts"
-Cohesion: 0.14
-Nodes (13): HistoryDialog(), buildWsUrl(), INITIAL_BACKOFF_MS, MAX_BACKOFF_MS, HistoryState, useHistoryStore, activeAccountChanged(), wsClientService (+5 more)
+Cohesion: 0.21
+Nodes (8): HistoryDialog(), activeAccountChanged(), wsClientService, FolderGroup, HistoryUtil, HistoryEntry, Task List, Files in Scope
 
 ### Community 116 - "Title: Plan — S1 Spike: check the Agent SDK"
 Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
 ### Community 117 - "ChatPanel"
-Cohesion: 0.08
-Nodes (30): ChatPanel(), hasFiles(), onDragEnter(), onDragLeave(), onDragOver(), onDrop(), SessionInfoPanel(), useEscapeClose() (+22 more)
+Cohesion: 0.07
+Nodes (29): ChatPanel(), hasFiles(), onDragEnter(), onDragLeave(), onDragOver(), onDrop(), Approach Summary / Goal, Files in Scope (+21 more)
 
 ### Community 118 - "EventBusService"
-Cohesion: 0.13
-Nodes (5): SubagentTranscriptRepository, EventBusService, UsageLimitService, UsageLimit, Files in Scope
+Cohesion: 0.09
+Nodes (12): SessionStoreRepository, EventBusService, UsageLimitService, Files in Scope, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements (+4 more)
 
 ### Community 119 - "Title: Web Test Report — Sub-agent details in the MCP panel style"
 Cohesion: 0.25
 Nodes (7): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, Test Results, Title: Web Test Report — Sub-agent details in the MCP panel style
 
 ### Community 120 - "CodeEditorView.tsx"
-Cohesion: 0.18
-Nodes (11): CodeEditorView(), DiffEditorInstance, ReadOnlyDiff(), ReadOnlyDiffProps, setupMonaco(), CodeLanguageUtil, LANGUAGE_BY_EXTENSION, Non-Functional Requirements (+3 more)
+Cohesion: 0.24
+Nodes (7): DiffEditorInstance, ReadOnlyDiffProps, setupMonaco(), CodeLanguageUtil, LANGUAGE_BY_EXTENSION, monaco-editor, @monaco-editor/react
 
 ### Community 121 - "autocomplete-token.dto.ts"
 Cohesion: 0.06
-Nodes (38): CommandRepository, AUTOCOMPLETE_MAX_ROWS, AUTOCOMPLETE_POPUP_ID, AUTOCOMPLETE_STALE_MS, AutocompleteRows, AutocompleteRowsSchema, AutocompleteToken, AutocompleteTokenSchema (+30 more)
+Nodes (39): CommandRepository, AutocompletePopupProps, AUTOCOMPLETE_MAX_ROWS, AUTOCOMPLETE_POPUP_ID, AUTOCOMPLETE_STALE_MS, AutocompleteRows, AutocompleteRowsSchema, AutocompleteToken (+31 more)
 
 ### Community 122 - "RoomEvent"
 Cohesion: 0.18
-Nodes (4): MapperState, SdkEventMapperService, RoomEvent, BackgroundTask
+Nodes (5): MapperState, SdkEventMapperService, RoomEvent, BackgroundTask, Approach Summary / Goal
 
 ### Community 123 - "BackgroundTasksPill.tsx"
-Cohesion: 0.32
+Cohesion: 0.28
 Nodes (5): BackgroundTasksPill(), BackgroundTasksPillProps, KIND_ICON, KIND_LABEL, ElapsedUtil
 
 ### Community 124 - "history.repository.ts"
 Cohesion: 0.10
-Nodes (24): ATTACHED_FILE_TAG_PREFIX, CODE_VIEWER_MAX_FILE_BYTES, HISTORY_TEXT_MAX, INTERNAL_DETAIL_MAX, INTERNAL_EVENTS_KEEP_MAX, STOP_TIMEOUT_MS, SUBAGENT_TOOL_EVENTS_MAX, TASK_TITLE_MAX (+16 more)
+Nodes (26): ATTACHED_FILE_TAG, ATTACHED_FILE_TAG_PREFIX, HISTORY_TEXT_MAX, INTERNAL_DETAIL_MAX, INTERNAL_EVENTS_KEEP_MAX, STOP_TIMEOUT_MS, SUBAGENT_TOOL_EVENTS_MAX, TASK_TITLE_MAX (+18 more)
 
-### Community 125 - "Title: Plan — Attach files to a chat message (no history)"
-Cohesion: 0.22
-Nodes (8): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — Attach files to a chat message (no history)
+### Community 125 - "IconButton"
+Cohesion: 0.25
+Nodes (10): IconButton(), Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status (+2 more)
 
 ### Community 127 - ".mapPeerText"
 Cohesion: 0.10
@@ -779,23 +794,23 @@ Nodes (8): Blocked / Skipped, Console and Network Problems, Failures, Next Steps
 
 ### Community 129 - "useSessionsStore.ts"
 Cohesion: 0.12
-Nodes (19): GameCanvas(), RenamePlaceSchema, RenameTarget, RenameTargetSchema, ScreenRect, ScreenRectSchema, FRAMES, getSprite() (+11 more)
+Nodes (20): GameCanvas(), RenamePlaceSchema, RenameTarget, RenameTargetSchema, ScreenRect, ScreenRectSchema, FRAMES, getSprite() (+12 more)
 
 ### Community 130 - "web-test/SKILL.md"
 Cohesion: 0.08
 Nodes (24): 1. Check that the user allows the browser, 2. Check that a browser tool is available, 3. Get the target, Step 1 — Check Browser Permission, Brainstorming Dialogue, Check the Test Scope, Classify the Intent, Step 2 — Brainstorming (+16 more)
 
 ### Community 131 - "OfficePage.tsx"
-Cohesion: 0.06
-Nodes (24): ChatResizeHandle(), ChatResizeHandleProps, ConnectionBadge(), ConnectionBadgeProps, ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState, AccountNamePrompt() (+16 more)
+Cohesion: 0.08
+Nodes (8): ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState, AppLayoutProps, APP_VERSION, container, Task List, react-dom
 
-### Community 132 - "SessionInfoPanel.tsx"
-Cohesion: 0.15
-Nodes (11): Row(), RowProps, SessionInfoPanelProps, PR_LABEL_BY_PROVIDER, PR_TITLE_BY_PROVIDER, SESSION_INFO_TEXT, SessionInfoState, useSessionInfoStore (+3 more)
+### Community 132 - "Title: Plan — S3 Start a session and chat"
+Cohesion: 0.22
+Nodes (8): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — S3 Start a session and chat
 
 ### Community 133 - "web/package.json"
-Cohesion: 0.12
-Nodes (15): @claude-office/shared, @types/node, zod, name, private, type, version, { version } (+7 more)
+Cohesion: 0.17
+Nodes (11): @claude-office/shared, @types/node, zod, name, private, type, version, bootstrap (+3 more)
 
 ### Community 134 - "Title: Web Test Report — Live result card (after ws-client fix)"
 Cohesion: 0.22
@@ -805,17 +820,17 @@ Nodes (8): Blocked / Skipped, Console and Network Problems, Evidence, Failures, 
 Cohesion: 0.33
 Nodes (5): Approach Summary / Goal, Files in Scope, Risks & Assumptions, Task List, Title: Plan — Fix the squeezed prompt box in sub-agent details
 
-### Community 136 - "AskUserQuestionCard.tsx"
-Cohesion: 0.13
-Nodes (16): AskUserQuestionCardProps, EMPTY_SELECTION, PermissionCardProps, PERMISSION_STATUS_BG, PERMISSION_STATUS_LABELS, AskUserQuestionInputSchema, AskUserQuestionSchema, AskUserQuestionSelectionSchema (+8 more)
+### Community 136 - "Title: Plan — Autocomplete for `/` commands and `@` files in the chat box"
+Cohesion: 0.22
+Nodes (8): Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List, Title: Plan — Autocomplete for `/` commands and `@` files in the chat box
 
 ### Community 137 - "Authentication & Access Control"
 Cohesion: 0.33
 Nodes (6): Authentication & Access Control, Broken Authorization / IDOR / BOLA (CWE-284, CWE-639), CSRF (CWE-352), JWT Weaknesses, Mass Assignment (CWE-915), Session & Privilege
 
 ### Community 138 - "Title: Plan — Fix code viewer diff layout and diff editor unmount error"
-Cohesion: 0.25
-Nodes (7): Approach Summary / Goal, Files in Scope, Functional Requirements, Open Questions / Blockers, Status, Task List, Title: Plan — Fix code viewer diff layout and diff editor unmount error
+Cohesion: 0.18
+Nodes (11): CodeEditorView(), ReadOnlyDiff(), Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions (+3 more)
 
 ### Community 139 - "Graphify Setup"
 Cohesion: 0.25
@@ -829,9 +844,13 @@ Nodes (11): 1. The default account needs the env var unset, 2. `claude auth` as 
 Cohesion: 0.40
 Nodes (4): Approach Summary / Goal, Files in Scope, Task List, Title: Plan — Add space between the Prompt box and "Tool calls"
 
+### Community 142 - "Title: Plan — Publish claude-office as the `@ngmthaq20/claude-office` npm CLI"
+Cohesion: 0.22
+Nodes (8): Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List, Title: Plan — Publish claude-office as the `@ngmthaq20/claude-office` npm CLI
+
 ### Community 143 - "AccountsDialog"
-Cohesion: 0.12
-Nodes (11): AccountsDialog(), changeName(), suggestAccountFolder(), Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions (+3 more)
+Cohesion: 0.16
+Nodes (6): AccountsDialog(), changeName(), suggestAccountFolder(), Files in Scope, Task List, Risks & Assumptions
 
 ### Community 144 - "Title: Plan — S2 App foundation"
 Cohesion: 0.25
@@ -841,17 +860,21 @@ Nodes (7): Approach Summary / Goal, Files in Scope, Non-Functional Requirements,
 Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
 
-### Community 146 - "Title: Plan — Add a switch to show or hide the office floor"
-Cohesion: 0.20
-Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
+### Community 146 - "Title: Plan — Fix code viewer first click, tree scrollbar, and move toolbar buttons"
+Cohesion: 0.22
+Nodes (8): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — Fix code viewer first click, tree scrollbar, and move toolbar buttons
 
-### Community 147 - "GitRepository"
-Cohesion: 0.07
-Nodes (23): GH_TIMEOUT_MS, GIT_HOST_PROVIDERS, GIT_TIMEOUT_MS, GLAB_TIMEOUT_MS, FileRepository, FileUnavailable, GitRepository, GitStatusEntry (+15 more)
+### Community 147 - "FolderRepository"
+Cohesion: 0.11
+Nodes (12): FolderController, FileRepository, FolderRepository, Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers (+4 more)
 
 ### Community 148 - "Title: Plan — Remove right corridor, fill room gaps, speed up sub-agents"
 Cohesion: 0.20
 Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
+
+### Community 149 - "Title: Web Test Plan — S3 Log in and log out per account"
+Cohesion: 0.22
+Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — S3 Log in and log out per account
 
 ### Community 150 - "S5 — History per account"
 Cohesion: 0.20
@@ -866,20 +889,20 @@ Cohesion: 0.22
 Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — Live result card title (debug log run)
 
 ### Community 153 - "ClientEvent"
-Cohesion: 0.13
-Nodes (7): AccountController, CodeViewerController, SessionController, dispatch(), registerWsRoute(), ClientEvent, ErrorEvent
+Cohesion: 0.10
+Nodes (9): AccountController, CodeViewerController, RoomController, SessionController, McpStatusList, dispatch(), registerWsRoute(), ClientEvent (+1 more)
 
 ### Community 154 - "Title: Web Test Report — Live result card title (debug log run)"
 Cohesion: 0.22
 Nodes (8): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, TC-07 — Live result shows a card with the right title, Test Results, Title: Web Test Report — Live result card title (debug log run)
 
 ### Community 155 - "ChatInput"
-Cohesion: 0.12
-Nodes (13): AutocompletePopup(), ChatInput(), onKeyDown(), setText(), submit(), Approach Summary / Goal, Files in Scope, Functional Requirements (+5 more)
+Cohesion: 0.09
+Nodes (19): AttachmentChip(), AttachmentChipProps, AttachmentList(), AttachmentListItem, AttachmentListProps, AutocompletePopup(), ChatInput(), onKeyDown() (+11 more)
 
 ### Community 156 - ".mapUser"
-Cohesion: 0.22
-Nodes (9): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List (+1 more)
+Cohesion: 0.20
+Nodes (8): Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Task List, Title: Plan — Sub-agent result card
 
 ### Community 157 - "Title: Web Test Report — Web app after the layered refactor"
 Cohesion: 0.25
@@ -914,16 +937,16 @@ Cohesion: 0.22
 Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — Re-run live sub-agent result card
 
 ### Community 165 - "HistoryRepository"
-Cohesion: 0.18
-Nodes (4): HistoryRepository, TranscriptSystemRow, InternalEventsEvent, Task List
+Cohesion: 0.14
+Nodes (6): HistoryRepository, TranscriptSystemRow, SdkEventContentUtil, InternalEventsEvent, Shared, Task List
 
 ### Community 166 - "Title: Web Test Plan — Sub-agent label size, bubble layer, and stacked Send/Stop"
 Cohesion: 0.22
 Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — Sub-agent label size, bubble layer, and stacked Send/Stop
 
-### Community 167 - "Title: Plan — Smaller sub-agent name and message bubbles on top"
+### Community 167 - "Title: Web Test Report — S3 Log in and log out per account"
 Cohesion: 0.22
-Nodes (8): Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — Smaller sub-agent name and message bubbles on top
+Nodes (8): Blocked / Skipped, Change Requests From the User, Console and Network Problems, Failures, Next Steps, Result Summary, Test Results, Title: Web Test Report — S3 Log in and log out per account
 
 ### Community 168 - "S2 — Manage accounts"
 Cohesion: 0.20
@@ -950,16 +973,16 @@ Cohesion: 0.22
 Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — Re-check sub-agent labels on the top layer
 
 ### Community 174 - "NewSessionDialog.tsx"
-Cohesion: 0.13
-Nodes (13): FolderPicker(), FolderPickerProps, NewSessionDialog(), useRequestOnOpen(), Approach Summary / Goal, Files in Scope, Functional Requirements, Non-Functional Requirements (+5 more)
+Cohesion: 0.29
+Nodes (5): FolderPicker(), FolderPickerProps, NewSessionDialog(), useRequestOnOpen(), Plan add-on 2 (approved) — Header actions + Esc fix
 
 ### Community 175 - "Title: Web Test Report — Read-only code viewer"
 Cohesion: 0.22
 Nodes (8): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, TC-03 — Modified file opens as a diff, Test Results, Title: Web Test Report — Read-only code viewer
 
-### Community 176 - "ChatInput.tsx"
-Cohesion: 0.15
-Nodes (15): ChatInputProps, ATTACHMENT_ACCEPT, ATTACHMENT_SEND_TIMEOUT_MS, ATTACHMENT_TEXT, PERMISSION_MODE_BY_VALUE, PERMISSION_MODE_OPTIONS, AttachmentDraft, AttachmentDraftSchema (+7 more)
+### Community 176 - "Title: Web Test Plan — S4 Switch account and run sessions on it"
+Cohesion: 0.22
+Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — S4 Switch account and run sessions on it
 
 ### Community 177 - "Title: Web Test Report — Re-check sub-agent labels on the top layer"
 Cohesion: 0.22
@@ -998,8 +1021,8 @@ Cohesion: 0.33
 Nodes (5): Data folder, @ngmthaq20/claude-office, Publish, Requirements, Usage
 
 ### Community 186 - "useChatStore.ts"
-Cohesion: 0.18
-Nodes (14): InternalEventsRowProps, INTERNAL_EVENTS_TEXT, appendAssistantText(), appendInternalEvents(), applyRoomEvent(), ChatState, EMPTY_ITEMS, keepPermissionAnswers() (+6 more)
+Cohesion: 0.12
+Nodes (19): InternalEventsRowProps, INTERNAL_EVENTS_TEXT, INTERNAL_ITEMS_KEEP_MAX, appendAssistantText(), appendInternalEvents(), applyRoomEvent(), ChatState, EMPTY_ITEMS (+11 more)
 
 ### Community 187 - "Title: Plan — AskUserQuestion UI"
 Cohesion: 0.10
@@ -1021,9 +1044,9 @@ Nodes (10): accountName(), Approach Summary / Goal, Files in Scope, Functional R
 Cohesion: 0.40
 Nodes (4): Posting via browser, Posting via CLI, Posting via MCP, Step 10 — Offer to Post Review (File + Line Comments)
 
-### Community 192 - "catalog.service.ts"
+### Community 192 - "Title: Web Test Plan — S5 History per account and S6 Usage limit per account"
 Cohesion: 0.22
-Nodes (6): COMMANDS_TIMEOUT_MS, MCP_STATUS_TIMEOUT_MS, CommandList, CommandListSchema, McpStatusList, McpStatusListSchema
+Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — S5 History per account and S6 Usage limit per account
 
 ### Community 193 - "S6 — Usage limit per account"
 Cohesion: 0.20
@@ -1034,8 +1057,8 @@ Cohesion: 0.50
 Nodes (3): Step 7 — Summary Report to User, Summary Report Template, Usage Notes
 
 ### Community 195 - "MessageList.tsx"
-Cohesion: 0.11
-Nodes (31): AuthErrorNotice(), AuthErrorNoticeProps, ExternalLink(), ExternalLinkProps, InternalEventsRow(), SystemEventCard(), SystemEventCardProps, ToolCard() (+23 more)
+Cohesion: 0.05
+Nodes (60): AuthErrorNotice(), AuthErrorNoticeProps, ExternalLink(), ExternalLinkProps, InternalEventsRow(), peerDetail(), PeerMessageCard(), PeerMessageCardProps (+52 more)
 
 ### Community 196 - "Title: Plan — Show the app version in the web UI"
 Cohesion: 0.20
@@ -1069,13 +1092,13 @@ Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, 
 Cohesion: 0.22
 Nodes (8): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, Run Notes, Test Results, Title: Web Test Report — Attach files to a chat message
 
-### Community 206 - "Files in Scope"
-Cohesion: 0.10
-Nodes (16): parseRoomRow(), RawRoomRow, RoomRow, RoomRowSchema, InputQueue, ArchivedRoom, Files in Scope, Approach Summary / Goal (+8 more)
+### Community 206 - "PermissionService"
+Cohesion: 0.18
+Nodes (10): PermissionService, PermissionDecision, Approach Summary / Goal, Code style per layer, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Status (+2 more)
 
-### Community 207 - "AttachmentUtil"
-Cohesion: 0.17
-Nodes (11): AttachmentChip(), AttachmentChipProps, ICON_BY_KIND, AttachmentList(), AttachmentListItem, AttachmentListProps, useChatAttachments(), AttachmentUtil (+3 more)
+### Community 207 - "AskUserQuestionCard"
+Cohesion: 0.11
+Nodes (17): AskUserQuestionCard(), goTo(), renderStepper(), selectionAt(), update(), useChatAttachments(), AttachmentUtil, AttachmentKind (+9 more)
 
 ### Community 208 - "Title: Web Test Report — Keep the chat draft and question answers for each room (re-run)"
 Cohesion: 0.25
@@ -1110,16 +1133,16 @@ Cohesion: 0.22
 Nodes (9): Code order in a file, Coding Conventions, Folder structure, Imports, Naming, Other rules, Server layers, Style (Prettier + ESLint) (+1 more)
 
 ### Community 216 - "Account"
-Cohesion: 0.14
-Nodes (10): TRANSCRIPT_READ_DELAY_MS, TRANSCRIPT_READ_RETRIES, Frontmatter, TextBlock, TranscriptSystemRowsRepository, AccountEnvUtil, AccountSdkReadUtil, AsyncUtil (+2 more)
+Cohesion: 0.10
+Nodes (15): COMMANDS_TIMEOUT_MS, MCP_STATUS_TIMEOUT_MS, TRANSCRIPT_READ_DELAY_MS, TRANSCRIPT_READ_RETRIES, CommandList, CommandListSchema, Frontmatter, TextBlock (+7 more)
 
 ### Community 217 - "Title: Web Test Plan — AskUserQuestion stepper card"
 Cohesion: 0.22
 Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — AskUserQuestion stepper card
 
-### Community 218 - ".errorName"
-Cohesion: 0.14
-Nodes (4): LoadSkipped, Files in Scope, Functional Requirements, Files in Scope
+### Community 218 - ".notifyChanged"
+Cohesion: 0.12
+Nodes (8): RoomService, Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — Use the Claude session title as the default room name
 
 ### Community 219 - "Title: Web Test Report — Agent text shows in the chat when "Show floor" is off (issue #10)"
 Cohesion: 0.25
@@ -1138,8 +1161,8 @@ Cohesion: 0.25
 Nodes (8): 3a. Epic → User Stories, 3b. User Story → Tasks, Dependencies, How to split a big story, Output format, Phase 3 — Break Down Work, What counts as a user story, What is NOT a user story
 
 ### Community 223 - "Task List"
-Cohesion: 0.11
-Nodes (22): FolderListing, FolderResult, OpenRoomLookup, PendingPermission, TranscriptSystemRows, WsRouteOptions, RoomEventListener, SessionStateListener (+14 more)
+Cohesion: 0.08
+Nodes (31): FolderListing, FolderResult, OpenRoomLookup, PendingPermission, WsRouteOptions, RoomEventListener, SessionStateListener, PeerEnvelope (+23 more)
 
 ### Community 224 - "Title: Web Test Plan — Web app after the layered refactor"
 Cohesion: 0.22
@@ -1149,9 +1172,9 @@ Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, 
 Cohesion: 0.20
 Nodes (9): Business Logic, Command Injection (CWE-78), Cross-Site Scripting — XSS (CWE-79), Cryptography, Injection, Input Validation, Other Injection Sinks, SQL Injection (CWE-89) (+1 more)
 
-### Community 226 - "Title: Web Test Plan — Stop chat auto-scroll from pulling the user down"
-Cohesion: 0.07
-Nodes (23): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Status, Test Cases, Title: Web Test Plan — Stop chat auto-scroll from pulling the user down, Goal (+15 more)
+### Community 226 - "Title: Web Test Plan — Background tasks sign (issue #9)"
+Cohesion: 0.25
+Nodes (7): Goal, Open Questions / Blockers, Preconditions, Scope, Status, Test Cases, Title: Web Test Plan — Background tasks sign (issue #9)
 
 ### Community 227 - "Phase 5 — Generate Docs"
 Cohesion: 0.25
@@ -1173,9 +1196,9 @@ Nodes (6): devDependencies, @types/node, @types/react, @types/react-dom, vite, @
 Cohesion: 0.50
 Nodes (3): HistoryEvent, HistoryEventSchema, HistoryEntrySchema
 
-### Community 232 - "folders.ts"
-Cohesion: 0.40
-Nodes (4): FoldersEvent, FoldersEventSchema, FolderEntry, FolderEntrySchema
+### Community 232 - "Title: Web Test Plan — S2 Manage accounts"
+Cohesion: 0.22
+Nodes (8): Goal, Open Questions / Blockers, Preconditions, Risks & Assumptions, Scope, Status, Test Cases, Title: Web Test Plan — S2 Manage accounts
 
 ### Community 233 - "account.ts"
 Cohesion: 0.20
@@ -1186,44 +1209,76 @@ Cohesion: 0.50
 Nodes (4): scripts, build, dev, typecheck
 
 ### Community 235 - "events/usage-limit.ts"
-Cohesion: 0.50
-Nodes (3): UsageLimitEvent, UsageLimitEventSchema, UsageLimitSchema
+Cohesion: 0.40
+Nodes (4): UsageLimitEvent, UsageLimitEventSchema, UsageLimit, UsageLimitSchema
 
 ### Community 236 - "step-6-test-report.md"
 Cohesion: 0.50
 Nodes (3): Step 6 — Test Report, Test Report Template, Usage Notes
 
-### Community 238 - "Title: Plan — Codebase cleanup"
+### Community 237 - "Title: Web Test Report — S2 Manage accounts"
+Cohesion: 0.22
+Nodes (8): Blocked / Skipped, Console and Network Problems, Covered Earlier Today, Failures, Next Steps, Result Summary, Test Results, Title: Web Test Report — S2 Manage accounts
+
+### Community 238 - "Title: Web Test Report — Re-run live sub-agent result card"
 Cohesion: 0.25
-Nodes (7): Approach Summary / Goal, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — Codebase cleanup
+Nodes (7): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, Test Results, Title: Web Test Report — Re-run live sub-agent result card
+
+### Community 239 - "Title: Plan — Session info panel: center rows, remove copy and progress bar"
+Cohesion: 0.25
+Nodes (7): Approach Summary / Goal, Files in Scope, Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Task List, Title: Plan — Session info panel: center rows, remove copy and progress bar
+
+### Community 240 - "Title: Web Test Plan — Stop chat auto-scroll from pulling the user down"
+Cohesion: 0.25
+Nodes (7): Goal, Open Questions / Blockers, Preconditions, Scope, Status, Test Cases, Title: Web Test Plan — Stop chat auto-scroll from pulling the user down
 
 ### Community 242 - "events/account-status.ts"
 Cohesion: 0.33
 Nodes (5): AccountStatusEvent, AccountStatusEventSchema, AccountLoginState, AccountLoginStateSchema, AccountStatusSchema
 
+### Community 243 - "Title: Web Test Report — Background tasks sign (issue #9)"
+Cohesion: 0.25
+Nodes (7): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Other Observations, Result Summary, Title: Web Test Report — Background tasks sign (issue #9)
+
+### Community 244 - "Title: Plan — S5 History per account"
+Cohesion: 0.25
+Nodes (7): Files in Scope, Functional Requirements, Non-Functional Requirements, Open Questions / Blockers, Risks & Assumptions, Status, Title: Plan — S5 History per account
+
+### Community 245 - "Title: Web Test Report — S4 Switch account and run sessions on it"
+Cohesion: 0.25
+Nodes (7): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, Test Results, Title: Web Test Report — S4 Switch account and run sessions on it
+
 ### Community 246 - "archived.ts"
 Cohesion: 0.50
 Nodes (3): ArchivedEvent, ArchivedEventSchema, ArchivedRoomSchema
 
+### Community 247 - "Title: Web Test Report — S5 History per account and S6 Usage limit per account"
+Cohesion: 0.25
+Nodes (7): Blocked / Skipped, Console and Network Problems, Failures, Next Steps, Result Summary, Test Results, Title: Web Test Report — S5 History per account and S6 Usage limit per account
+
+### Community 248 - "vite.config.ts"
+Cohesion: 0.40
+Nodes (3): { version }, vite, @vitejs/plugin-react
+
 ## Knowledge Gaps
 - **36 isolated node(s):** `@anthropic-ai/claude-agent-sdk`, `@fastify/static`, `@fastify/websocket`, `better-sqlite3`, `fastify` (+31 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1697 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1775 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Coding Conventions` connect `Coding Conventions` to `onboarding/SKILL.md`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `SessionService` (e.g. with `Task List` and `Files in Scope`) actually correct?**
   _`SessionService` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@anthropic-ai/claude-agent-sdk`, `@fastify/static`, `@fastify/websocket` to the rest of the system?**
   _36 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `attachment.service.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10114942528735632 - nodes in this community are weakly interconnected._
-- **Why does `Session` connect `SessionService` to `PermissionService`, `SessionInfoService`, `src/index.ts`, `.doResume`, `.switch`, `Files in Scope`, `Coding Conventions`, `.errorName`, `session.service.ts`, `RoomSummary`, `.loadClosedRooms`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
-- **Are the 12 inferred relationships involving `Session` (e.g. with `Server layers` and `Files in Scope`) actually correct?**
-  _`Session` has 12 INFERRED edges - model-reasoned connections that need verification._
-- **Should `MessageList.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.10276679841897234 - nodes in this community are weakly interconnected._
+- **Should `ui.config.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06594071385359952 - nodes in this community are weakly interconnected._
+- **Why does `Session` connect `SessionService` to `Title: Plan — Permission mode picker (auto edit) in the chat input bar`, `SessionInfoService`, `.errorName`, `PermissionService`, `session.service.ts`, `.doResume`, `Title: Plan — S5 History per account`, `Coding Conventions`, `history.repository.ts`, `RoomSummary`, `RoomRepository`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+- **Are the 13 inferred relationships involving `Session` (e.g. with `Server layers` and `Files in Scope`) actually correct?**
+  _`Session` has 13 INFERRED edges - model-reasoned connections that need verification._
+- **Should `OfficePage.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.12666666666666668 - nodes in this community are weakly interconnected._
