@@ -123,6 +123,10 @@ class WsClientService {
             useSessionInfoStore.getState().close();
             useCodeViewerStore.getState().close();
             useSubagentDetailsStore.getState().closeDetails();
+            if (useHistoryStore.getState().open) {
+              useHistoryStore.getState().reload();
+              this.send({ type: 'history_list' });
+            }
           }
           useAccountsStore.getState().setAccounts(event.accounts);
           break;

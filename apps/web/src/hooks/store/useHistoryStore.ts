@@ -8,6 +8,7 @@ type HistoryState = {
   entries: HistoryEntry[];
   resumingId: string | null;
   openHistory: () => void;
+  reload: () => void;
   close: () => void;
   setEntries: (entries: HistoryEntry[]) => void;
   setError: (message: string) => void;
@@ -24,6 +25,7 @@ export const useHistoryStore = create<HistoryState>((set) => ({
   openHistory: () => {
     set({ open: true, loading: true, error: null, resumingId: null });
   },
+  reload: () => set({ loading: true, error: null, resumingId: null }),
   close: () => set({ open: false, error: null, resumingId: null }),
   setEntries: (entries) => set({ entries, loading: false, error: null }),
   setError: (error) => set({ error, loading: false, resumingId: null }),

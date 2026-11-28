@@ -116,7 +116,7 @@ export class SessionService {
   }
 
   async listHistory(): Promise<HistoryEntry[]> {
-    const account = this.accountRepository.getDefault();
+    const account = this.accountRepository.getActive();
     if (!account) return [];
     return this.historyRepository.listHistory(
       (sessionId) => this.sessionStoreRepository.findBySessionId(sessionId)?.id ?? null,
@@ -386,7 +386,7 @@ export class SessionService {
   }
 
   private async doResume(sessionId: string): Promise<ResumeResult> {
-    const account = this.accountRepository.getDefault();
+    const account = this.accountRepository.getActive();
     const info = account
       ? await AccountSdkReadUtil.run(account, () => getSessionInfo(sessionId))
       : undefined;
@@ -413,7 +413,7 @@ export class SessionService {
       name: null,
       title: SessionService.cleanTitle(info.summary),
       folder: resolved.value,
-      accountId: DEFAULT_ACCOUNT_ID,
+      accountId: account.id,
       createdAt: Date.now(),
       sessionId,
       resumedFrom: sessionId,
@@ -437,12 +437,11 @@ export class SessionService {
       session.id,
       session.folder,
       session.createdAt,
-      DEFAULT_ACCOUNT_ID,
+      account.id,
       sessionId,
     );
     if (session.title !== null) this.roomRepository.setTitle(session.id, session.title);
     this.sessionStoreRepository.set(session.id, session);
-    this.activateAccount(DEFAULT_ACCOUNT_ID);
     void this.sessionInfoService.refreshWorkspace(session);
     this.log.info({ roomId: id, sessionId, eventCount: events.length }, 'session resumed');
     this.eventBusService.notifyChanged();
