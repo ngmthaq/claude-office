@@ -26,7 +26,13 @@ export const ChatItemSchema = z.union([
     stopped: z.boolean().optional(),
   }),
   z.object({ kind: z.literal('error'), id: z.string(), code: z.string(), message: z.string() }),
-  z.object({ kind: z.literal('auth'), id: z.string(), message: z.string() }),
+  z.object({
+    kind: z.literal('auth'),
+    id: z.string(),
+    message: z.string(),
+    accountId: z.string().optional(),
+    accountName: z.string().nullable().optional(),
+  }),
   z.object({ kind: z.literal('notice'), id: z.string(), notice: z.enum(['stopped', 'closed']) }),
   z.object({
     kind: z.literal('peer'),

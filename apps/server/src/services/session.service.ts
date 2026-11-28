@@ -14,12 +14,15 @@ import { SDK_EXTRA_ARGS, SETTING_SOURCES } from '@/configs/sdk.config.ts';
 import type { ResumeResult } from '@/dtos/resume-result.dto.ts';
 import type { RoomRow } from '@/dtos/room-row.dto.ts';
 import type { StartResult } from '@/dtos/start-result.dto.ts';
+import { DEFAULT_ACCOUNT_ID } from '@/repositories/account.repository.ts';
 import type { FolderRepository } from '@/repositories/folder.repository.ts';
 import type { HistoryRepository } from '@/repositories/history.repository.ts';
 import type { SubagentTranscriptRepository } from '@/repositories/subagent-transcript.repository.ts';
+import type { AccountRepository } from '@/repositories/account.repository.ts';
 import type { RoomRepository } from '@/repositories/room.repository.ts';
 import type { Session, SessionStoreRepository } from '@/repositories/session-store.repository.ts';
 import type { AttachmentService } from '@/services/attachment.service.ts';
+import type { AccountAuthService } from '@/services/account-auth.service.ts';
 import type { EventBusService } from '@/services/event-bus.service.ts';
 import type { PermissionService } from '@/services/permission.service.ts';
 import type { SessionInfoService } from '@/services/session-info.service.ts';
@@ -46,6 +49,8 @@ export class SessionService {
     private readonly sessionInfoService: SessionInfoService,
     private readonly usageLimitService: UsageLimitService,
     private readonly attachmentService: AttachmentService,
+    private readonly accountRepository: AccountRepository,
+    private readonly accountAuthService: AccountAuthService,
     private readonly log: FastifyBaseLogger,
   ) {}
 
@@ -77,7 +82,7 @@ export class SessionService {
       info: { ...EMPTY_SESSION_INFO },
       backgroundTasks: [],
     };
-    this.roomRepository.insert(session.id, session.folder, session.createdAt);
+    this.roomRepository.insert(session.id, session.folder, session.createdAt, DEFAULT_ACCOUNT_ID);
     this.sessionStoreRepository.set(session.id, session);
     void this.sessionInfoService.refreshWorkspace(session);
     this.log.info({ roomId: session.id }, 'session started');
@@ -387,7 +392,13 @@ export class SessionService {
       info: { ...EMPTY_SESSION_INFO },
       backgroundTasks: [],
     };
-    this.roomRepository.insert(session.id, session.folder, session.createdAt, sessionId);
+    this.roomRepository.insert(
+      session.id,
+      session.folder,
+      session.createdAt,
+      DEFAULT_ACCOUNT_ID,
+      sessionId,
+    );
     if (session.title !== null) this.roomRepository.setTitle(session.id, session.title);
     this.sessionStoreRepository.set(session.id, session);
     void this.sessionInfoService.refreshWorkspace(session);
@@ -486,7 +497,8 @@ export class SessionService {
           message,
           session.mapper,
         );
-        for (const event of events) {
+        for (const mapped of events) {
+          const event = this.withAccount(session, mapped);
           this.eventBusService.emit(session, event);
           if (event.type === 'subagent_started' || event.type === 'subagent_finished') {
             this.logSubagent(session, event);
@@ -616,6 +628,15 @@ export class SessionService {
       const { status, hiddenToolCalls } = event;
       this.log.info({ ...fields, status, hiddenToolCalls }, 'subagent finished');
     }
+  }
+
+  private withAccount(session: Session, event: RoomEvent): RoomEvent {
+    if (event.type !== 'auth_error') return event;
+    const accountId = this.roomRepository.get(session.id)?.accountId;
+    const account = accountId ? this.accountRepository.get(accountId) : undefined;
+    if (!account) return event;
+    void this.accountAuthService.refresh(account.id);
+    return { ...event, accountId: account.id, accountName: account.name };
   }
 
   private handleQueryEnd(session: Session, input: InputQueue, error: unknown): void {

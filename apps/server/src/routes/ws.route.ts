@@ -2,6 +2,7 @@ import type { FastifyBaseLogger, FastifyInstance } from 'fastify';
 import type { WebSocket } from 'ws';
 import { parseClientEvent, type ClientEvent } from '@claude-office/shared';
 import { SERVER_VERSION } from '@/configs/app.config.ts';
+import type { AccountController } from '@/controllers/account.controller.ts';
 import type { CommandController } from '@/controllers/command.controller.ts';
 import type { CodeViewerController } from '@/controllers/code-viewer.controller.ts';
 import type { FileController } from '@/controllers/file.controller.ts';
@@ -13,6 +14,8 @@ import type { RoomController } from '@/controllers/room.controller.ts';
 import type { SessionController } from '@/controllers/session.controller.ts';
 import type { SystemController } from '@/controllers/system.controller.ts';
 import type { OriginCheckMiddleware } from '@/middlewares/origin-check.middleware.ts';
+import type { AccountAuthService } from '@/services/account-auth.service.ts';
+import type { AccountService } from '@/services/account.service.ts';
 import type { EventBusService } from '@/services/event-bus.service.ts';
 import type { RoomService } from '@/services/room.service.ts';
 import type { UsageLimitService } from '@/services/usage-limit.service.ts';
@@ -35,14 +38,24 @@ type WsRouteOptions = {
   commandController: CommandController;
   mcpController: McpController;
   historyController: HistoryController;
+  accountController: AccountController;
+  accountService: AccountService;
+  accountAuthService: AccountAuthService;
 };
 
 export async function registerWsRoute(
   app: FastifyInstance,
   options: WsRouteOptions,
 ): Promise<void> {
-  const { originCheckMiddleware, eventBusService, sessionService, roomService, usageLimitService } =
-    options;
+  const {
+    originCheckMiddleware,
+    eventBusService,
+    sessionService,
+    roomService,
+    usageLimitService,
+    accountService,
+    accountAuthService,
+  } = options;
   const sockets = new Set<WebSocket>();
 
   eventBusService.onRoomEvent((event) => WsSendUtil.broadcast(sockets, event));
@@ -52,6 +65,12 @@ export async function registerWsRoute(
   );
   eventBusService.onArchivedChanged(() =>
     WsSendUtil.broadcast(sockets, { type: 'archived', rooms: roomService.listArchived() }),
+  );
+  eventBusService.onAccountsChanged(() =>
+    WsSendUtil.broadcast(sockets, { type: 'accounts', accounts: accountService.list() }),
+  );
+  eventBusService.onAccountStatusChanged(() =>
+    WsSendUtil.broadcast(sockets, { type: 'account_status', statuses: accountAuthService.list() }),
   );
 
   eventBusService.onUsageLimitChanged(() => {
@@ -68,6 +87,8 @@ export async function registerWsRoute(
       try {
         WsSendUtil.send(socket, { type: 'hello', serverVersion: SERVER_VERSION, time: Date.now() });
         WsSendUtil.send(socket, { type: 'sessions', rooms: sessionService.list() });
+        WsSendUtil.send(socket, { type: 'accounts', accounts: accountService.list() });
+        WsSendUtil.send(socket, { type: 'account_status', statuses: accountAuthService.list() });
         const limit = usageLimitService.current();
         if (limit) WsSendUtil.send(socket, { type: 'usage_limit', limit });
       } catch (error) {
@@ -150,6 +171,20 @@ function dispatch(
       return options.roomController.restore(socket, event);
     case 'archived_list':
       return options.roomController.archivedList(socket);
+    case 'account_list':
+      return options.accountController.list(socket);
+    case 'account_add':
+      return options.accountController.add(socket, event);
+    case 'account_rename':
+      return options.accountController.rename(socket, event);
+    case 'account_remove':
+      return options.accountController.remove(socket, event);
+    case 'account_login':
+      return options.accountController.login(socket, event);
+    case 'account_login_cancel':
+      return options.accountController.cancelLogin(socket, event);
+    case 'account_logout':
+      return void options.accountController.logout(socket, event);
     case 'session_open':
       return options.sessionController.open(socket, event, log);
   }

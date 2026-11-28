@@ -4,7 +4,7 @@ import { parseRoomRow, type RawRoomRow, type RoomRow } from '@/dtos/room-row.dto
 
 export class RoomRepository {
   private static readonly columns =
-    'id, session_id, folder, created_at, name, title, archived_at, permission_mode';
+    'id, session_id, folder, created_at, name, title, archived_at, permission_mode, account_id';
 
   private readonly insertStmt;
   private readonly setSessionStmt;
@@ -20,7 +20,7 @@ export class RoomRepository {
 
   constructor(db: Database.Database) {
     this.insertStmt = db.prepare(
-      'INSERT INTO rooms (id, session_id, folder, created_at) VALUES (?, ?, ?, ?)',
+      'INSERT INTO rooms (id, session_id, folder, created_at, account_id) VALUES (?, ?, ?, ?, ?)',
     );
     this.setSessionStmt = db.prepare('UPDATE rooms SET session_id = ? WHERE id = ?');
     this.getStmt = db.prepare<[string], RawRoomRow>(
@@ -42,8 +42,14 @@ export class RoomRepository {
     );
   }
 
-  insert(id: string, folder: string, createdAt: number, sessionId: string | null = null): void {
-    this.insertStmt.run(id, sessionId, folder, createdAt);
+  insert(
+    id: string,
+    folder: string,
+    createdAt: number,
+    accountId: string,
+    sessionId: string | null = null,
+  ): void {
+    this.insertStmt.run(id, sessionId, folder, createdAt, accountId);
   }
 
   setSessionId(id: string, sessionId: string): void {

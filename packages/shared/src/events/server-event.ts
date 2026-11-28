@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { parseWith, type ParseResult } from './parse.ts';
+import { AccountStatusEventSchema } from './account-status.ts';
+import { AccountsEventSchema } from './accounts.ts';
 import { ArchivedEventSchema } from './archived.ts';
 import { AssistantTextEventSchema } from './assistant-text.ts';
 import { AuthErrorEventSchema } from './auth-error.ts';
@@ -68,6 +70,8 @@ export const ServerEventSchema = z.discriminatedUnion('type', [
   UsageLimitEventSchema,
   CodeTreeEventSchema,
   CodeFileEventSchema,
+  AccountsEventSchema,
+  AccountStatusEventSchema,
 ]);
 
 export type ServerEvent = z.infer<typeof ServerEventSchema>;

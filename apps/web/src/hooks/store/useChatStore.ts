@@ -126,7 +126,16 @@ function applyRoomEvent(items: ChatItem[] | undefined, event: RoomEvent): ChatIt
         { kind: 'error', id: `error-${current.length}`, code: event.code, message: event.message },
       ];
     case 'auth_error':
-      return [...current, { kind: 'auth', id: `auth-${current.length}`, message: event.message }];
+      return [
+        ...current,
+        {
+          kind: 'auth',
+          id: `auth-${current.length}`,
+          message: event.message,
+          accountId: event.accountId,
+          accountName: event.accountName,
+        },
+      ];
     case 'permission_request':
       if (current.some((item) => item.kind === 'permission' && item.id === event.requestId)) {
         return current;

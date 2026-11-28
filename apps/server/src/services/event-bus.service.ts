@@ -12,6 +12,8 @@ export class EventBusService {
   private readonly stateListeners = new Set<SessionStateListener>();
   private readonly changeListeners = new Set<() => void>();
   private readonly archivedListeners = new Set<() => void>();
+  private readonly accountsListeners = new Set<() => void>();
+  private readonly accountStatusListeners = new Set<() => void>();
   private readonly usageLimitListeners = new Set<() => void>();
 
   onRoomEvent(listener: RoomEventListener): void {
@@ -28,6 +30,14 @@ export class EventBusService {
 
   onArchivedChanged(listener: () => void): void {
     this.archivedListeners.add(listener);
+  }
+
+  onAccountsChanged(listener: () => void): void {
+    this.accountsListeners.add(listener);
+  }
+
+  onAccountStatusChanged(listener: () => void): void {
+    this.accountStatusListeners.add(listener);
   }
 
   onUsageLimitChanged(listener: () => void): void {
@@ -67,6 +77,14 @@ export class EventBusService {
 
   notifyArchivedChanged(): void {
     for (const listener of this.archivedListeners) listener();
+  }
+
+  notifyAccountsChanged(): void {
+    for (const listener of this.accountsListeners) listener();
+  }
+
+  notifyAccountStatusChanged(): void {
+    for (const listener of this.accountStatusListeners) listener();
   }
 
   notifyUsageLimitChanged(): void {

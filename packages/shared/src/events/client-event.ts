@@ -1,5 +1,12 @@
 import { z } from 'zod';
 import { parseWith, type ParseResult } from './parse.ts';
+import { AccountAddEventSchema } from './account-add.ts';
+import { AccountListEventSchema } from './account-list.ts';
+import { AccountLoginCancelEventSchema } from './account-login-cancel.ts';
+import { AccountLoginEventSchema } from './account-login.ts';
+import { AccountLogoutEventSchema } from './account-logout.ts';
+import { AccountRemoveEventSchema } from './account-remove.ts';
+import { AccountRenameEventSchema } from './account-rename.ts';
 import { ArchivedListEventSchema } from './archived-list.ts';
 import { CodeFileGetEventSchema } from './code-file-get.ts';
 import { CodeTreeListEventSchema } from './code-tree-list.ts';
@@ -44,6 +51,13 @@ export const ClientEventSchema = z.discriminatedUnion('type', [
   McpListEventSchema,
   CodeTreeListEventSchema,
   CodeFileGetEventSchema,
+  AccountListEventSchema,
+  AccountAddEventSchema,
+  AccountRenameEventSchema,
+  AccountRemoveEventSchema,
+  AccountLoginEventSchema,
+  AccountLoginCancelEventSchema,
+  AccountLogoutEventSchema,
 ]);
 
 export type ClientEvent = z.infer<typeof ClientEventSchema>;

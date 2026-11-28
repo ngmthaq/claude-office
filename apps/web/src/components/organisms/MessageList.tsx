@@ -18,6 +18,7 @@ import type { ChatItem } from '@/dtos/chat-item.dto';
 import { useAutoScroll } from '@/hooks/feature/useAutoScroll';
 import { EMPTY_QUESTION_PROGRESS, type QuestionProgress } from '@/dtos/question-progress.dto';
 import { NO_QUESTIONS, useChatDraftStore } from '@/hooks/store/useChatDraftStore';
+import { useAccountsStore } from '@/hooks/store/useAccountsStore';
 import { selectRoomItems, useChatStore } from '@/hooks/store/useChatStore';
 import { useSubagentDetailsStore } from '@/hooks/store/useSubagentDetailsStore';
 import { wsClientService } from '@/services/ws-client.service';
@@ -99,6 +100,12 @@ type ChatItemViewProps = {
   onOpenSubagent: (subagentId: string) => void;
 };
 
+function loginAccount(accountId: string): void {
+  useAccountsStore.getState().openAccounts();
+  wsClientService.send({ type: 'account_list' });
+  wsClientService.send({ type: 'account_login', accountId });
+}
+
 function ChatItemView({
   item,
   subagentIds,
@@ -133,8 +140,16 @@ function ChatItemView({
           {item.message}
         </Alert>
       );
-    case 'auth':
-      return <AuthErrorNotice message={item.message} />;
+    case 'auth': {
+      const accountId = item.accountId;
+      return (
+        <AuthErrorNotice
+          message={item.message}
+          accountName={item.accountName}
+          onLogin={accountId === undefined ? undefined : () => loginAccount(accountId)}
+        />
+      );
+    }
     case 'notice':
       return (
         <div className="notice-line text-body-secondary small text-center">

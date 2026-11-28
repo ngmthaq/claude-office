@@ -6,6 +6,7 @@ import websocket from '@fastify/websocket';
 import { HOST, IS_PRODUCTION, LOG_LEVEL, PORT, WEB_DIST_DIR } from '@/configs/app.config.ts';
 import { openDatabase, runMigrations } from '@/configs/database.config.ts';
 import { WS_MAX_PAYLOAD_BYTES } from '@/configs/limits.config.ts';
+import { AccountController } from '@/controllers/account.controller.ts';
 import { CodeViewerController } from '@/controllers/code-viewer.controller.ts';
 import { CommandController } from '@/controllers/command.controller.ts';
 import { FileController } from '@/controllers/file.controller.ts';
@@ -17,6 +18,8 @@ import { RoomController } from '@/controllers/room.controller.ts';
 import { SessionController } from '@/controllers/session.controller.ts';
 import { SystemController } from '@/controllers/system.controller.ts';
 import { OriginCheckMiddleware } from '@/middlewares/origin-check.middleware.ts';
+import { AccountRepository } from '@/repositories/account.repository.ts';
+import { ClaudeCliRepository } from '@/repositories/claude-cli.repository.ts';
 import { CommandRepository } from '@/repositories/command.repository.ts';
 import { FileRepository } from '@/repositories/file.repository.ts';
 import { GitRepository } from '@/repositories/git.repository.ts';
@@ -27,6 +30,8 @@ import { SessionStoreRepository } from '@/repositories/session-store.repository.
 import { TranscriptSystemRowsRepository } from '@/repositories/transcript-system-rows.repository.ts';
 import { SubagentTranscriptRepository } from '@/repositories/subagent-transcript.repository.ts';
 import { registerWsRoute } from '@/routes/ws.route.ts';
+import { AccountAuthService } from '@/services/account-auth.service.ts';
+import { AccountService } from '@/services/account.service.ts';
 import { AttachmentService } from '@/services/attachment.service.ts';
 import { CatalogService } from '@/services/catalog.service.ts';
 import { EventBusService } from '@/services/event-bus.service.ts';
@@ -58,6 +63,8 @@ async function main(): Promise<void> {
   if (IS_PRODUCTION) await registerWebApp();
 
   const roomRepository = new RoomRepository(db);
+  const accountRepository = new AccountRepository(db);
+  const claudeCliRepository = new ClaudeCliRepository();
   const sessionStoreRepository = new SessionStoreRepository();
   const folderRepository = new FolderRepository();
   const fileRepository = new FileRepository();
@@ -68,6 +75,12 @@ async function main(): Promise<void> {
   const gitRepository = new GitRepository();
   const sdkEventMapperService = new SdkEventMapperService();
   const eventBusService = new EventBusService();
+  const accountAuthService = new AccountAuthService(
+    accountRepository,
+    claudeCliRepository,
+    eventBusService,
+    app.log,
+  );
   const permissionService = new PermissionService(sessionStoreRepository, eventBusService, app.log);
   const sessionInfoService = new SessionInfoService(gitRepository, eventBusService, app.log);
   const usageLimitService = new UsageLimitService(eventBusService, app.log);
@@ -84,6 +97,8 @@ async function main(): Promise<void> {
     sessionInfoService,
     usageLimitService,
     attachmentService,
+    accountRepository,
+    accountAuthService,
     app.log,
   );
   const roomService = new RoomService(
@@ -91,6 +106,12 @@ async function main(): Promise<void> {
     sessionStoreRepository,
     eventBusService,
     sessionService,
+    app.log,
+  );
+  const accountService = new AccountService(
+    accountRepository,
+    accountAuthService,
+    eventBusService,
     app.log,
   );
   const catalogService = new CatalogService(sessionStoreRepository, commandRepository, app.log);
@@ -117,12 +138,17 @@ async function main(): Promise<void> {
     commandController: new CommandController(catalogService),
     mcpController: new McpController(catalogService),
     historyController: new HistoryController(sessionService),
+    accountController: new AccountController(accountService, accountAuthService),
+    accountService,
+    accountAuthService,
   });
   app.addHook('onClose', () => {
+    accountAuthService.stopAll();
     sessionService.closeAll();
     db.close();
   });
   await app.listen({ host: HOST, port: PORT });
+  void accountAuthService.refreshAll();
 }
 
 main().catch((error: unknown) => {

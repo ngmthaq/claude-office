@@ -1,5 +1,6 @@
 import { parseServerEvent, type ClientEvent, type ServerEvent } from '@claude-office/shared';
 import { INITIAL_BACKOFF_MS, MAX_BACKOFF_MS, buildWsUrl } from '@/configs/ws.config';
+import { useAccountsStore } from '@/hooks/store/useAccountsStore';
 import { useArchivedStore } from '@/hooks/store/useArchivedStore';
 import { useAutocompleteStore } from '@/hooks/store/useAutocompleteStore';
 import { useChatStore } from '@/hooks/store/useChatStore';
@@ -100,6 +101,12 @@ class WsClientService {
         case 'archived':
           useArchivedStore.getState().setRooms(event.rooms);
           break;
+        case 'accounts':
+          useAccountsStore.getState().setAccounts(event.accounts);
+          break;
+        case 'account_status':
+          useAccountsStore.getState().setStatuses(event.statuses);
+          break;
         case 'folders':
           sessions.setFolders(event);
           break;
@@ -107,6 +114,8 @@ class WsClientService {
           if (event.code === 'folder_invalid') sessions.setFolderError(event.message);
           else if (event.code === 'history_failed' || event.code === 'resume_failed')
             useHistoryStore.getState().setError(event.message);
+          else if (event.code === 'account_failed')
+            useAccountsStore.getState().setError(event.message);
           else if (event.code === 'commands_failed' || event.code === 'files_failed')
             failPendingList(event.code);
           else if (event.code === 'code_tree_failed' || event.code === 'code_file_failed')

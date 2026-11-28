@@ -1,25 +1,26 @@
 import Alert from 'react-bootstrap/Alert';
+import Button from 'react-bootstrap/Button';
 
-type AuthErrorNoticeProps = { message: string };
+type AuthErrorNoticeProps = {
+  message: string;
+  accountName?: string | null;
+  onLogin?: () => void;
+};
 
-export function AuthErrorNotice({ message }: AuthErrorNoticeProps) {
+export function AuthErrorNotice({ message, accountName, onLogin }: AuthErrorNoticeProps) {
   return (
     <Alert variant="danger" className="notice notice--auth" role="alert">
       <Alert.Heading as="h6">
         <i className="bi bi-exclamation-triangle me-1" aria-hidden="true" />
-        Not logged in
+        {accountName ? `Not logged in: ${accountName}` : 'Not logged in'}
       </Alert.Heading>
       <p>{message}</p>
-      <ol className="mb-0">
-        <li>
-          Install Claude Code (<code>npm install -g @anthropic-ai/claude-code</code>), run{' '}
-          <code>claude</code>, and log in.
-        </li>
-        <li>
-          Or set <code>ANTHROPIC_API_KEY</code> before starting the app.
-        </li>
-        <li>Then send your message again.</li>
-      </ol>
+      <p className="mb-0">Log in, then send your message again.</p>
+      {onLogin && (
+        <Button variant="outline-danger" size="sm" className="mt-2" onClick={onLogin}>
+          Log in
+        </Button>
+      )}
     </Alert>
   );
 }

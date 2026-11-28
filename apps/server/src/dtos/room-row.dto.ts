@@ -11,6 +11,7 @@ export const RoomRowSchema = z
     title: z.string().nullable(),
     archived_at: z.number().nullable(),
     permission_mode: PermissionModeSchema,
+    account_id: z.string().nullable(),
   })
   .transform((row) => ({
     id: row.id,
@@ -21,6 +22,7 @@ export const RoomRowSchema = z
     title: row.title,
     archivedAt: row.archived_at,
     permissionMode: row.permission_mode,
+    accountId: row.account_id,
   }));
 
 export type RawRoomRow = z.input<typeof RoomRowSchema>;

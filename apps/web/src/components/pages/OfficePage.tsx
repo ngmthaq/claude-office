@@ -1,5 +1,6 @@
 import { ChatResizeHandle } from '@/components/atoms/ChatResizeHandle';
 import { ConnectionBadge } from '@/components/atoms/ConnectionBadge';
+import { AccountNamePrompt } from '@/components/organisms/AccountNamePrompt';
 import { ChatPanel } from '@/components/organisms/ChatPanel';
 import { GameCanvas } from '@/components/organisms/GameCanvas';
 import { HeaderActions } from '@/components/organisms/HeaderActions';
@@ -22,16 +23,19 @@ export function OfficePage() {
   useEscapeClose();
 
   return (
-    <AppLayout
-      connectionBadge={<ConnectionBadge status={connectionStatus} />}
-      headerActions={<HeaderActions />}
-      sidebar={<SessionList />}
-      canvas={floorVisible ? <GameCanvas /> : null}
-      resizeHandle={floorVisible ? <ChatResizeHandle {...chatResize} /> : null}
-      chat={<ChatPanel />}
-      chatOpen={chatOpen}
-      chatWidth={chatWidth}
-      floorVisible={floorVisible}
-    />
+    <>
+      <AppLayout
+        connectionBadge={<ConnectionBadge status={connectionStatus} />}
+        headerActions={<HeaderActions />}
+        sidebar={<SessionList />}
+        canvas={floorVisible ? <GameCanvas /> : null}
+        resizeHandle={floorVisible ? <ChatResizeHandle {...chatResize} /> : null}
+        chat={<ChatPanel />}
+        chatOpen={chatOpen}
+        chatWidth={chatWidth}
+        floorVisible={floorVisible}
+      />
+      <AccountNamePrompt />
+    </>
   );
 }

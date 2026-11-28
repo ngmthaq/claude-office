@@ -1,0 +1,4 @@
+export const AUTH_LOGIN_TIMEOUT_MS = 300_000;
+export const AUTH_STATUS_TIMEOUT_MS = 15_000;
+export const AUTH_LOGOUT_TIMEOUT_MS = 15_000;
+export const AUTH_KILL_GRACE_MS = 3_000;

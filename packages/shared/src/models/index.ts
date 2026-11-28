@@ -1,3 +1,5 @@
+export * from './account.ts';
+export * from './account-status.ts';
 export * from './archived-room.ts';
 export * from './attachment.ts';
 export * from './background-task.ts';
