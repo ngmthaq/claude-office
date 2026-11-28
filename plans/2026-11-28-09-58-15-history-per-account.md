@@ -59,6 +59,6 @@
 | 1 | DONE | Server:<br>• `listHistory` and `doResume` use the active account through `AccountSdkReadUtil`<br>• the resumed room saves the active account id<br>• remove the switch to the default account in `doResume` | developer | none | The server typecheck passes.<br>A scratch script: with `.claude-test` active, `listHistory` returns only its sessions (the count differs from the default account's, and no ids are shared).<br>A resume of one `.claude-test` session gives a room with `accountId` = test, loads its old messages, and leaves the active account unchanged | `guides/CLEAN_CODE/KISS.md` |
 | 2 | DONE | Web: in the `accounts` case, when the active id changes and the History dialog is open, set loading and send `history_list` | developer | none | `pnpm -r typecheck`, lint and format pass | `guides/CLEAN_CODE/KISS.md` |
 | 3 | DONE | Review: typecheck, lint, format, build, `graphify update .`, and a check against this plan | Root Agent | tasks 1, 2 | Everything passes, and there are no review issues | — |
-| 4 | TODO | **You:** check the S5 acceptance criteria by hand | user | task 3 | Every S5 criterion passes | — |
+| 4 | DONE | **You:** check the S5 acceptance criteria by hand | user | task 3 | Every S5 criterion passes | — |
 
 Tasks 1 and 2 run at the same time.

@@ -75,6 +75,6 @@
 | 1 | DONE | Shared and server:<br>• nullable `limit` on `usage_limit`<br>• a per-account map in `UsageLimitService` (the event and refresh take `accountId`)<br>• the session.service call sites pass `session.accountId`<br>• the event bus change notice carries `accountId`<br>• `ws.route` sends on an active-account change, on connect (even `null`), and after accounts change | developer | none | The server and shared typecheck pass.<br>A scratch script with two account ids: an event for B leaves A's `current` unchanged, and `current` of an account with no data is `null` | `guides/CLEAN_CODE/KISS.md` |
 | 2 | DONE | Web:<br>• the store accepts `null`<br>• the header always shows the meter<br>• the badge shows "No data" (text in `ui.config.ts`) when the limit is empty | developer | task 1 (the shared type) | `pnpm -r typecheck`, lint and format pass | `guides/CLEAN_CODE/ATOMIC_DESIGN.md`, `guides/CLEAN_CODE/KISS.md` |
 | 3 | DONE | Review: typecheck, lint, format, build, `graphify update .`, and a check against this plan | Root Agent | tasks 1, 2 | Everything passes, and there are no review issues | — |
-| 4 | TODO | **You:** check the S6 acceptance criteria by hand | user | task 3 | Every S6 criterion passes | — |
+| 4 | DONE | **You:** check the S6 acceptance criteria by hand | user | task 3 | Every S6 criterion passes | — |
 
 Task 2 starts after task 1. It is small, so the developer for task 1 could do both, but I'll keep them as separate runs.
