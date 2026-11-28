@@ -3,7 +3,7 @@
 - **Source:** Pasted text
 - **Type:** epic
 - **Created:** 2026-11-28
-- **Stories:** 6 · **Total Points:** 26 · **Done:** 2 · **In progress:** 1 · **Not started:** 3
+- **Stories:** 6 · **Total Points:** 26 · **Done:** 2 · **In progress:** 2 · **Not started:** 2
 
 ## Summary
 
@@ -30,7 +30,7 @@ The user has more than one Claude account, for example an enterprise account for
 | S1  | Spike: multi-account check             | [Doc](./2026-11-28-spike-multi-account-check-story.md)     | 3      | —          | —      | ✅ Done        |
 | S2  | Manage accounts                        | [Doc](./2026-11-28-manage-accounts-story.md)               | 5      | —          | —      | ✅ Done        |
 | S3  | Log in and log out per account         | [Doc](./2026-11-28-login-logout-per-account-story.md)      | 5      | S1, S2     | —      | 🚧 In progress |
-| S4  | Switch account and run sessions on it  | [Doc](./2026-11-28-switch-account-run-sessions-story.md)   | 8      | S1, S2     | —      | ⬜ Not started |
+| S4  | Switch account and run sessions on it  | [Doc](./2026-11-28-switch-account-run-sessions-story.md)   | 8      | S1, S2     | —      | 🚧 In progress |
 | S5  | History per account                    | [Doc](./2026-11-28-history-per-account-story.md)           | 3      | S4         | —      | ⬜ Not started |
 | S6  | Usage limit per account                | [Doc](./2026-11-28-usage-limit-per-account-story.md)       | 2      | S4         | —      | ⬜ Not started |
 

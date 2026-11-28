@@ -8,6 +8,7 @@ import {
   type SessionState,
 } from '@claude-office/shared';
 import type { RoomSummary, SubagentRef } from '@claude-office/shared';
+import { DEFAULT_ACCOUNT_ID } from '@/repositories/account.repository.ts';
 import type { RoomRow } from '@/dtos/room-row.dto.ts';
 import type { InputQueue } from '@/repositories/input-queue.repository.ts';
 
@@ -42,6 +43,7 @@ export type Session = {
   name: string | null;
   title: string | null;
   folder: string;
+  accountId: string;
   createdAt: number;
   sessionId: string | null;
   resumedFrom: string | null;
@@ -91,6 +93,7 @@ export class SessionStoreRepository {
       name: row.name,
       title: row.title,
       folder: row.folder,
+      accountId: row.accountId ?? DEFAULT_ACCOUNT_ID,
       createdAt: row.createdAt,
       sessionId,
       resumedFrom: sessionId,

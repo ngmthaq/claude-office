@@ -6,6 +6,7 @@ export * from './account-logout.ts';
 export * from './account-remove.ts';
 export * from './account-rename.ts';
 export * from './account-status.ts';
+export * from './account-switch.ts';
 export * from './accounts.ts';
 export * from './archived-list.ts';
 export * from './archived.ts';

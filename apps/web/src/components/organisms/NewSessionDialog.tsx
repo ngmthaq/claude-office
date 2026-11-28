@@ -3,6 +3,7 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import { FolderPicker } from '@/components/molecules/FolderPicker';
 import { useRequestOnOpen } from '@/hooks/feature/useRequestOnOpen';
+import { useAccountsStore } from '@/hooks/store/useAccountsStore';
 import { useConnectionStore } from '@/hooks/store/useConnectionStore';
 import { useSessionsStore } from '@/hooks/store/useSessionsStore';
 import { wsClientService } from '@/services/ws-client.service';
@@ -16,6 +17,10 @@ export function NewSessionDialog() {
   const error = useSessionsStore((state) => state.error);
   const closeDialog = useSessionsStore((state) => state.closeDialog);
   const setFoldersLoading = useSessionsStore((state) => state.setFoldersLoading);
+  const activeName = useAccountsStore(
+    (state) => state.accounts.find((account) => account.isActive)?.name ?? null,
+  );
+  const hasActive = useAccountsStore((state) => state.accounts.some((account) => account.isActive));
   const connected = useConnectionStore((state) => state.status === 'connected');
 
   const requestRoot = useCallback(() => {
@@ -44,6 +49,9 @@ export function NewSessionDialog() {
       </Modal.Header>
       <Modal.Body>
         <p className="text-body-secondary">Pick the project folder Claude will work in.</p>
+        {hasActive && (
+          <p className="small text-body-secondary">Account: {activeName ?? 'Default'}</p>
+        )}
         <FolderPicker
           path={path}
           parent={parent}

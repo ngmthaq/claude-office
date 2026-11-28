@@ -1,5 +1,5 @@
 import { getSessionMessages, listSessions } from '@anthropic-ai/claude-agent-sdk';
-import type { HistoryEntry, RoomEvent } from '@claude-office/shared';
+import type { Account, HistoryEntry, RoomEvent } from '@claude-office/shared';
 import {
   ATTACHED_FILE_TAG_PREFIX,
   HISTORY_TEXT_MAX,
@@ -15,6 +15,7 @@ import {
   COMPACT_SUMMARY_PREFIX,
   LOCAL_COMMAND_EVENT_NAME,
 } from '@/configs/system-events.config.ts';
+import { AccountSdkReadUtil } from '@/utils/account-sdk-read.util.ts';
 import { InternalEventsUtil } from '@/utils/internal-events.util.ts';
 import { SdkEventContentUtil } from '@/utils/sdk-event-content.util.ts';
 import { TaskNotificationUtil } from '@/utils/task-notification.util.ts';
@@ -38,8 +39,10 @@ export class HistoryRepository {
     private readonly transcriptRepository: TranscriptSystemRowsRepository,
   ) {}
 
-  async listHistory(findOpenRoom: OpenRoomLookup): Promise<HistoryEntry[]> {
-    const sessions = await listSessions({ includeProgrammatic: true });
+  async listHistory(findOpenRoom: OpenRoomLookup, account: Account): Promise<HistoryEntry[]> {
+    const sessions = await AccountSdkReadUtil.run(account, () =>
+      listSessions({ includeProgrammatic: true }),
+    );
     return [...sessions]
       .sort((a, b) => b.lastModified - a.lastModified)
       .map((info) => {
@@ -57,9 +60,16 @@ export class HistoryRepository {
       });
   }
 
-  async loadRoomEvents(roomId: string, sessionId: string, folder: string): Promise<RoomEvent[]> {
-    const transcript = await this.transcriptRepository.read(sessionId);
-    const messages = await getSessionMessages(sessionId, { dir: folder });
+  async loadRoomEvents(
+    roomId: string,
+    sessionId: string,
+    folder: string,
+    account: Account,
+  ): Promise<RoomEvent[]> {
+    const transcript = await this.transcriptRepository.read(sessionId, account);
+    const messages = await AccountSdkReadUtil.run(account, () =>
+      getSessionMessages(sessionId, { dir: folder }),
+    );
     const pending = transcript === null ? [] : [...transcript.rows];
     const events: RoomEvent[] = [];
     for (const message of messages) {

@@ -5,11 +5,15 @@ import { parseAccountRow, type RawAccountRow } from '@/dtos/account-row.dto.ts';
 export const DEFAULT_ACCOUNT_ID = 'default';
 
 export class AccountRepository {
-  private static readonly columns = 'id, name, folder, is_default, created_at';
+  private static readonly columns = 'id, name, folder, is_default, is_active, created_at';
 
   private readonly listStmt;
   private readonly getStmt;
   private readonly getDefaultStmt;
+  private readonly getActiveStmt;
+  private readonly clearActiveStmt;
+  private readonly setActiveStmt;
+  private readonly setActiveTx;
   private readonly insertStmt;
   private readonly setNameStmt;
   private readonly deleteStmt;
@@ -28,6 +32,15 @@ export class AccountRepository {
     this.getDefaultStmt = db.prepare<[], RawAccountRow>(
       `SELECT ${columns} FROM accounts WHERE is_default = 1`,
     );
+    this.getActiveStmt = db.prepare<[], RawAccountRow>(
+      `SELECT ${columns} FROM accounts WHERE is_active = 1`,
+    );
+    this.clearActiveStmt = db.prepare('UPDATE accounts SET is_active = 0 WHERE is_active = 1');
+    this.setActiveStmt = db.prepare('UPDATE accounts SET is_active = 1 WHERE id = ?');
+    this.setActiveTx = db.transaction((id: string) => {
+      this.clearActiveStmt.run();
+      this.setActiveStmt.run(id);
+    });
     this.insertStmt = db.prepare(
       'INSERT INTO accounts (id, name, folder, is_default, created_at) VALUES (?, ?, ?, 0, ?)',
     );
@@ -56,6 +69,15 @@ export class AccountRepository {
   getDefault(): Account | undefined {
     const row = this.getDefaultStmt.get();
     return row ? parseAccountRow(row) : undefined;
+  }
+
+  getActive(): Account | undefined {
+    const row = this.getActiveStmt.get();
+    return row ? parseAccountRow(row) : this.getDefault();
+  }
+
+  setActive(id: string): void {
+    this.setActiveTx(id);
   }
 
   insert(id: string, name: string, folder: string, createdAt: number): void {

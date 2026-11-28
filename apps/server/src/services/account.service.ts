@@ -56,10 +56,24 @@ export class AccountService {
     return { ok: true };
   }
 
+  switch(id: string): AccountResult {
+    const account = this.accountRepository.get(id);
+    if (!account) return fail('Account not found.');
+    if (account.isActive) return { ok: true };
+
+    this.accountRepository.setActive(id);
+    this.log.info({ accountId: id }, 'account switched');
+    this.eventBusService.notifyAccountsChanged();
+    this.eventBusService.notifyChanged();
+    this.eventBusService.notifyArchivedChanged();
+    return { ok: true };
+  }
+
   remove(id: string): AccountResult {
     const account = this.accountRepository.get(id);
     if (!account) return fail('Account not found.');
     if (account.isDefault) return fail("The default account can't be removed.");
+    if (account.isActive) return fail('Switch to another account first.');
     if (this.accountAuthService.isLoggingIn(id)) return fail('Cancel the login first.');
     if (this.accountRepository.countRooms(id) > 0) return fail('Close or remove its rooms first.');
 

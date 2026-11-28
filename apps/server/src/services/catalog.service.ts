@@ -2,6 +2,7 @@ import type { FastifyBaseLogger } from 'fastify';
 import { COMMANDS_TIMEOUT_MS, MCP_STATUS_TIMEOUT_MS } from '@/configs/limits.config.ts';
 import type { CommandList } from '@/dtos/command-list.dto.ts';
 import type { McpStatusList } from '@/dtos/mcp-status-list.dto.ts';
+import type { AccountRepository } from '@/repositories/account.repository.ts';
 import type { CommandRepository } from '@/repositories/command.repository.ts';
 import type { SessionStoreRepository } from '@/repositories/session-store.repository.ts';
 import { AsyncUtil } from '@/utils/async.util.ts';
@@ -11,6 +12,7 @@ export class CatalogService {
   constructor(
     private readonly sessionStoreRepository: SessionStoreRepository,
     private readonly commandRepository: CommandRepository,
+    private readonly accountRepository: AccountRepository,
     private readonly log: FastifyBaseLogger,
   ) {}
 
@@ -35,9 +37,11 @@ export class CatalogService {
         this.log.info({ roomId, err: ErrorUtil.errorName(error) }, 'sdk commands unavailable');
       }
     }
+    const account = this.accountRepository.get(session.accountId);
+    if (!account) return { source: 'disk', commands: [] };
     return {
       source: 'disk',
-      commands: await this.commandRepository.scanDiskCommands(session.folder),
+      commands: await this.commandRepository.scanDiskCommands(session.folder, account),
     };
   }
 

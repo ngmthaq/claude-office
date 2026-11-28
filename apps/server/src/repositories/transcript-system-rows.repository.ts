@@ -2,7 +2,8 @@ import { createReadStream } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { HOME_DIR } from '@/configs/app.config.ts';
+import type { Account } from '@claude-office/shared';
+import { AccountEnvUtil } from '@/utils/account-env.util.ts';
 import type { CompactMetadata } from '@/utils/sdk-event-content.util.ts';
 import { TypeGuardUtil } from '@/utils/type-guard.util.ts';
 
@@ -25,12 +26,11 @@ type TranscriptSystemRows = {
 export class TranscriptSystemRowsRepository {
   private static readonly uuidPattern =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  private static readonly projectsDir = join(HOME_DIR, '.claude', 'projects');
 
-  async read(sessionId: string): Promise<TranscriptSystemRows | null> {
+  async read(sessionId: string, account: Account): Promise<TranscriptSystemRows | null> {
     if (!TranscriptSystemRowsRepository.uuidPattern.test(sessionId)) return null;
     try {
-      const path = await this.findFile(sessionId);
+      const path = await this.findFile(sessionId, account);
       if (path === null) return null;
       return await this.scan(path);
     } catch {
@@ -38,13 +38,12 @@ export class TranscriptSystemRowsRepository {
     }
   }
 
-  private async findFile(sessionId: string): Promise<string | null> {
-    const folders = await readdir(TranscriptSystemRowsRepository.projectsDir, {
-      withFileTypes: true,
-    });
+  private async findFile(sessionId: string, account: Account): Promise<string | null> {
+    const projectsDir = join(AccountEnvUtil.configDir(account), 'projects');
+    const folders = await readdir(projectsDir, { withFileTypes: true });
     for (const folder of folders) {
       if (!folder.isDirectory()) continue;
-      const dir = join(TranscriptSystemRowsRepository.projectsDir, folder.name);
+      const dir = join(projectsDir, folder.name);
       const names = await readdir(dir);
       if (names.includes(`${sessionId}.jsonl`)) return join(dir, `${sessionId}.jsonl`);
     }

@@ -1,5 +1,6 @@
 import type { ArchivedRoom, PermissionMode } from '@claude-office/shared';
 import type { FastifyBaseLogger } from 'fastify';
+import { DEFAULT_ACCOUNT_ID, type AccountRepository } from '@/repositories/account.repository.ts';
 import type { RoomRepository } from '@/repositories/room.repository.ts';
 import type { SessionStoreRepository } from '@/repositories/session-store.repository.ts';
 import type { EventBusService } from '@/services/event-bus.service.ts';
@@ -10,6 +11,7 @@ import { SessionMapperUtil } from '@/utils/session-mapper.util.ts';
 export class RoomService {
   constructor(
     private readonly roomRepository: RoomRepository,
+    private readonly accountRepository: AccountRepository,
     private readonly sessionStoreRepository: SessionStoreRepository,
     private readonly eventBusService: EventBusService,
     private readonly sessionService: SessionService,
@@ -89,8 +91,10 @@ export class RoomService {
   listArchived(): ArchivedRoom[] {
     const seen = new Set<string>();
     const rooms: ArchivedRoom[] = [];
+    const activeId = this.accountRepository.getActive()?.id ?? DEFAULT_ACCOUNT_ID;
     for (const row of this.roomRepository.listArchived()) {
       if (row.sessionId === null || row.archivedAt === null || seen.has(row.sessionId)) continue;
+      if ((row.accountId ?? DEFAULT_ACCOUNT_ID) !== activeId) continue;
       seen.add(row.sessionId);
       const newest = this.roomRepository.getNewestBySessionId(row.sessionId);
       if (newest && newest.id !== row.id && newest.archivedAt === null) continue;

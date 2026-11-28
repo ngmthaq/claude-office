@@ -103,6 +103,7 @@ async function main(): Promise<void> {
   );
   const roomService = new RoomService(
     roomRepository,
+    accountRepository,
     sessionStoreRepository,
     eventBusService,
     sessionService,
@@ -114,7 +115,12 @@ async function main(): Promise<void> {
     eventBusService,
     app.log,
   );
-  const catalogService = new CatalogService(sessionStoreRepository, commandRepository, app.log);
+  const catalogService = new CatalogService(
+    sessionStoreRepository,
+    commandRepository,
+    accountRepository,
+    app.log,
+  );
   sessionService.loadClosedRooms();
 
   await app.register(registerWsRoute, {

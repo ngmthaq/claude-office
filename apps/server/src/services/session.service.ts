@@ -28,6 +28,8 @@ import type { PermissionService } from '@/services/permission.service.ts';
 import type { SessionInfoService } from '@/services/session-info.service.ts';
 import type { SdkEventMapperService } from '@/services/sdk-event-mapper.service.ts';
 import type { UsageLimitService } from '@/services/usage-limit.service.ts';
+import { AccountEnvUtil } from '@/utils/account-env.util.ts';
+import { AccountSdkReadUtil } from '@/utils/account-sdk-read.util.ts';
 import { ErrorUtil } from '@/utils/error.util.ts';
 import { InputQueue } from '@/repositories/input-queue.repository.ts';
 import { SessionMapperUtil } from '@/utils/session-mapper.util.ts';
@@ -58,11 +60,13 @@ export class SessionService {
     const resolved = this.folderRepository.resolveFolder(folder);
     if (!resolved.ok) return resolved;
 
+    const accountId = this.activeAccountId();
     const session: Session = {
       id: randomUUID(),
       name: null,
       title: null,
       folder: resolved.value,
+      accountId,
       createdAt: Date.now(),
       sessionId: null,
       resumedFrom: null,
@@ -82,7 +86,7 @@ export class SessionService {
       info: { ...EMPTY_SESSION_INFO },
       backgroundTasks: [],
     };
-    this.roomRepository.insert(session.id, session.folder, session.createdAt, DEFAULT_ACCOUNT_ID);
+    this.roomRepository.insert(session.id, session.folder, session.createdAt, accountId);
     this.sessionStoreRepository.set(session.id, session);
     void this.sessionInfoService.refreshWorkspace(session);
     this.log.info({ roomId: session.id }, 'session started');
@@ -92,11 +96,17 @@ export class SessionService {
 
   resume(sessionId: string): Promise<ResumeResult> {
     const open = this.sessionStoreRepository.findBySessionId(sessionId);
-    if (open) return Promise.resolve({ ok: true, room: this.toSummary(open) });
+    if (open) {
+      this.activateAccount(open.accountId);
+      return Promise.resolve({ ok: true, room: this.toSummary(open) });
+    }
     const newest = this.roomRepository.getNewestBySessionId(sessionId);
     if (newest?.archivedAt != null) {
       const restored = this.restoreRow(newest);
-      if (restored) return Promise.resolve({ ok: true, room: this.toSummary(restored) });
+      if (restored) {
+        this.activateAccount(restored.accountId);
+        return Promise.resolve({ ok: true, room: this.toSummary(restored) });
+      }
     }
     const inFlight = this.resuming.get(sessionId);
     if (inFlight) return inFlight;
@@ -105,9 +115,12 @@ export class SessionService {
     return promise;
   }
 
-  listHistory(): Promise<HistoryEntry[]> {
+  async listHistory(): Promise<HistoryEntry[]> {
+    const account = this.accountRepository.getDefault();
+    if (!account) return [];
     return this.historyRepository.listHistory(
       (sessionId) => this.sessionStoreRepository.findBySessionId(sessionId)?.id ?? null,
+      account,
     );
   }
 
@@ -278,8 +291,15 @@ export class SessionService {
     return [...session.events];
   }
 
+  isVisibleRoom(roomId: string): boolean {
+    const session = this.sessionStoreRepository.get(roomId);
+    return !session || session.accountId === this.activeAccountId();
+  }
+
   list(): RoomSummary[] {
+    const activeId = this.activeAccountId();
     return [...this.sessionStoreRepository.values()]
+      .filter((session) => session.accountId === activeId)
       .sort((a, b) => b.createdAt - a.createdAt || a.id.localeCompare(b.id))
       .map((session) => this.toSummary(session));
   }
@@ -291,9 +311,13 @@ export class SessionService {
   }
 
   async refreshTitle(session: Session): Promise<void> {
-    if (session.sessionId === null) return;
+    const account = this.accountRepository.get(session.accountId);
+    if (session.sessionId === null || !account) return;
+    const sessionId = session.sessionId;
     try {
-      const info = await getSessionInfo(session.sessionId, { dir: session.folder });
+      const info = await AccountSdkReadUtil.run(account, () =>
+        getSessionInfo(sessionId, { dir: session.folder }),
+      );
       const title = SessionService.cleanTitle(info?.summary);
       if (title === session.title) return;
       session.title = title;
@@ -305,6 +329,19 @@ export class SessionService {
         'title refresh failed',
       );
     }
+  }
+
+  private activeAccountId(): string {
+    return this.accountRepository.getActive()?.id ?? DEFAULT_ACCOUNT_ID;
+  }
+
+  private activateAccount(accountId: string): void {
+    if (this.activeAccountId() === accountId) return;
+    this.accountRepository.setActive(accountId);
+    this.log.info({ accountId }, 'active account switched for opened session');
+    this.eventBusService.notifyAccountsChanged();
+    this.eventBusService.notifyChanged();
+    this.eventBusService.notifyArchivedChanged();
   }
 
   private static cleanTitle(summary: string | undefined): string | null {
@@ -349,8 +386,11 @@ export class SessionService {
   }
 
   private async doResume(sessionId: string): Promise<ResumeResult> {
-    const info = await getSessionInfo(sessionId);
-    if (!info) return { ok: false, code: 'session_not_found' };
+    const account = this.accountRepository.getDefault();
+    const info = account
+      ? await AccountSdkReadUtil.run(account, () => getSessionInfo(sessionId))
+      : undefined;
+    if (!account || !info) return { ok: false, code: 'session_not_found' };
     const resolved = this.folderRepository.resolveFolder(info.cwd);
     if (info.cwd === undefined || !resolved.ok) {
       return { ok: false, code: resolved.ok ? 'not_found' : resolved.code };
@@ -359,7 +399,7 @@ export class SessionService {
     const id = randomUUID();
     let events: RoomEvent[];
     try {
-      events = await this.historyRepository.loadRoomEvents(id, sessionId, resolved.value);
+      events = await this.historyRepository.loadRoomEvents(id, sessionId, resolved.value, account);
     } catch (error) {
       this.log.error({ sessionId, err: ErrorUtil.errorName(error) }, 'resume load failed');
       return { ok: false, code: 'load_failed' };
@@ -373,6 +413,7 @@ export class SessionService {
       name: null,
       title: SessionService.cleanTitle(info.summary),
       folder: resolved.value,
+      accountId: DEFAULT_ACCOUNT_ID,
       createdAt: Date.now(),
       sessionId,
       resumedFrom: sessionId,
@@ -401,6 +442,7 @@ export class SessionService {
     );
     if (session.title !== null) this.roomRepository.setTitle(session.id, session.title);
     this.sessionStoreRepository.set(session.id, session);
+    this.activateAccount(DEFAULT_ACCOUNT_ID);
     void this.sessionInfoService.refreshWorkspace(session);
     this.log.info({ roomId: id, sessionId, eventCount: events.length }, 'session resumed');
     this.eventBusService.notifyChanged();
@@ -410,11 +452,13 @@ export class SessionService {
   private async loadHistory(session: Session): Promise<void> {
     try {
       const resolved = this.folderRepository.resolveFolder(session.folder);
-      if (!resolved.ok || session.sessionId === null) throw new LoadSkipped();
+      const account = this.accountRepository.get(session.accountId);
+      if (!resolved.ok || session.sessionId === null || !account) throw new LoadSkipped();
       const loaded = await this.historyRepository.loadRoomEvents(
         session.id,
         session.sessionId,
         resolved.value,
+        account,
       );
       session.events = [...loaded, ...session.events].slice(-ROOM_EVENT_BUFFER_MAX);
     } catch (error) {
@@ -434,12 +478,27 @@ export class SessionService {
   private ensureQuery(session: Session): InputQueue {
     if (session.input) return session.input;
     const input = new InputQueue();
+    const account = this.accountRepository.get(session.accountId);
+    if (!account) {
+      input.close();
+      this.eventBusService.emit(
+        session,
+        SessionMapperUtil.errorEvent(
+          session.id,
+          'account_missing',
+          'This room’s account no longer exists.',
+        ),
+      );
+      this.setBusy(session, false);
+      return input;
+    }
     session.input = input;
     session.mapper = this.sdkEventMapperService.createMapperState();
     const stream = query({
       prompt: input,
       options: {
         cwd: session.folder,
+        env: AccountEnvUtil.build(account),
         settingSources: [...SETTING_SOURCES],
         extraArgs: { ...SDK_EXTRA_ARGS },
         includePartialMessages: true,
@@ -585,9 +644,14 @@ export class SessionService {
       emitCard(notification.summary, 0, false);
       return;
     }
+    const account = this.accountRepository.get(session.accountId);
+    if (!account) {
+      emitCard(notification.summary, 0, false);
+      return;
+    }
     const startedAt = Date.now();
     this.subagentTranscriptRepository
-      .readFinalText(session.sessionId, taskId, session.folder)
+      .readFinalText(session.sessionId, taskId, session.folder, account)
       .then(
         (text) => emitCard(text ?? notification.summary, Date.now() - startedAt, text !== null),
         (error: unknown) => {
@@ -632,8 +696,7 @@ export class SessionService {
 
   private withAccount(session: Session, event: RoomEvent): RoomEvent {
     if (event.type !== 'auth_error') return event;
-    const accountId = this.roomRepository.get(session.id)?.accountId;
-    const account = accountId ? this.accountRepository.get(accountId) : undefined;
+    const account = this.accountRepository.get(session.accountId);
     if (!account) return event;
     void this.accountAuthService.refresh(account.id);
     return { ...event, accountId: account.id, accountName: account.name };

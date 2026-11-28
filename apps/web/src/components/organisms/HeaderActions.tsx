@@ -2,11 +2,11 @@ import { IconButton } from '@/components/atoms/IconButton';
 import { AccountsDialog } from '@/components/organisms/AccountsDialog';
 import { ArchivedDialog } from '@/components/organisms/ArchivedDialog';
 import { HistoryDialog } from '@/components/organisms/HistoryDialog';
+import { AccountSwitcher } from '@/components/molecules/AccountSwitcher';
 import { UsageLimitBadge } from '@/components/molecules/UsageLimitBadge';
 import { NewSessionDialog } from '@/components/organisms/NewSessionDialog';
 import { FLOOR_TEXT } from '@/configs/ui.config';
 import { useNow } from '@/hooks/feature/useNow';
-import { useAccountsStore } from '@/hooks/store/useAccountsStore';
 import { useArchivedStore } from '@/hooks/store/useArchivedStore';
 import { useFloorStore } from '@/hooks/store/useFloorStore';
 import { useHistoryStore } from '@/hooks/store/useHistoryStore';
@@ -17,7 +17,6 @@ import { wsClientService } from '@/services/ws-client.service';
 export function HeaderActions() {
   const openDialog = useSessionsStore((state) => state.openDialog);
   const openHistory = useHistoryStore((state) => state.openHistory);
-  const openAccounts = useAccountsStore((state) => state.openAccounts);
   const openArchived = useArchivedStore((state) => state.openArchived);
 
   const floorVisible = useFloorStore((state) => state.visible);
@@ -65,15 +64,7 @@ export function HeaderActions() {
           wsClientService.send({ type: 'archived_list' });
         }}
       />
-      <IconButton
-        icon="people"
-        label="Accounts"
-        placement="bottom"
-        onClick={() => {
-          openAccounts();
-          wsClientService.send({ type: 'account_list' });
-        }}
-      />
+      <AccountSwitcher />
       <NewSessionDialog />
       <HistoryDialog />
       <ArchivedDialog />

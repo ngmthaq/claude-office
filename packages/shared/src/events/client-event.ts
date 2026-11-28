@@ -7,6 +7,7 @@ import { AccountLoginEventSchema } from './account-login.ts';
 import { AccountLogoutEventSchema } from './account-logout.ts';
 import { AccountRemoveEventSchema } from './account-remove.ts';
 import { AccountRenameEventSchema } from './account-rename.ts';
+import { AccountSwitchEventSchema } from './account-switch.ts';
 import { ArchivedListEventSchema } from './archived-list.ts';
 import { CodeFileGetEventSchema } from './code-file-get.ts';
 import { CodeTreeListEventSchema } from './code-tree-list.ts';
@@ -58,6 +59,7 @@ export const ClientEventSchema = z.discriminatedUnion('type', [
   AccountLoginEventSchema,
   AccountLoginCancelEventSchema,
   AccountLogoutEventSchema,
+  AccountSwitchEventSchema,
 ]);
 
 export type ClientEvent = z.infer<typeof ClientEventSchema>;

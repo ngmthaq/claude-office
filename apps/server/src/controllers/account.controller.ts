@@ -28,6 +28,10 @@ export class AccountController {
     this.reply(socket, this.accountService.remove(event.accountId));
   }
 
+  switch(socket: WebSocket, event: Extract<ClientEvent, { type: 'account_switch' }>): void {
+    this.reply(socket, this.accountService.switch(event.accountId));
+  }
+
   login(socket: WebSocket, event: Extract<ClientEvent, { type: 'account_login' }>): void {
     this.reply(socket, this.accountAuthService.login(event.accountId));
   }

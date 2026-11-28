@@ -6,6 +6,7 @@ export const AccountRowSchema = z
     name: z.string().nullable(),
     folder: z.string(),
     is_default: z.number(),
+    is_active: z.number(),
     created_at: z.number(),
   })
   .transform((row) => ({
@@ -13,6 +14,7 @@ export const AccountRowSchema = z
     name: row.name,
     folder: row.folder,
     isDefault: row.is_default === 1,
+    isActive: row.is_active === 1,
     createdAt: row.created_at,
   }));
 

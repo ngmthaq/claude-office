@@ -1,5 +1,7 @@
 import { getSubagentMessages } from '@anthropic-ai/claude-agent-sdk';
+import type { Account } from '@claude-office/shared';
 import { TRANSCRIPT_READ_DELAY_MS, TRANSCRIPT_READ_RETRIES } from '@/configs/limits.config.ts';
+import { AccountSdkReadUtil } from '@/utils/account-sdk-read.util.ts';
 import { AsyncUtil } from '@/utils/async.util.ts';
 
 type TextBlock = { type: 'text'; text: string };
@@ -8,10 +10,17 @@ export class SubagentTranscriptRepository {
   private static readonly finalStopReason = 'end_turn';
 
   /** Final answer text of a sub-agent, or null when the transcript has none yet. */
-  async readFinalText(sessionId: string, agentId: string, dir: string): Promise<string | null> {
+  async readFinalText(
+    sessionId: string,
+    agentId: string,
+    dir: string,
+    account: Account,
+  ): Promise<string | null> {
     for (let attempt = 0; attempt < TRANSCRIPT_READ_RETRIES; attempt++) {
       if (attempt > 0) await AsyncUtil.sleep(TRANSCRIPT_READ_DELAY_MS);
-      const messages = await getSubagentMessages(sessionId, agentId, { dir });
+      const messages = await AccountSdkReadUtil.run(account, () =>
+        getSubagentMessages(sessionId, agentId, { dir }),
+      );
       const text = SubagentTranscriptRepository.selectFinalText(messages);
       if (text !== null) return text;
     }

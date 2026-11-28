@@ -10,6 +10,7 @@ export const AccountSchema = z.object({
   name: z.string().nullable(),
   folder: z.string(),
   isDefault: z.boolean(),
+  isActive: z.boolean(),
   createdAt: z.number(),
 });
 

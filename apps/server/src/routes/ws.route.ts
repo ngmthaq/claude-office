@@ -58,8 +58,12 @@ export async function registerWsRoute(
   } = options;
   const sockets = new Set<WebSocket>();
 
-  eventBusService.onRoomEvent((event) => WsSendUtil.broadcast(sockets, event));
-  eventBusService.onSessionState((event) => WsSendUtil.broadcast(sockets, event));
+  eventBusService.onRoomEvent((event) => {
+    if (sessionService.isVisibleRoom(event.roomId)) WsSendUtil.broadcast(sockets, event);
+  });
+  eventBusService.onSessionState((event) => {
+    if (sessionService.isVisibleRoom(event.roomId)) WsSendUtil.broadcast(sockets, event);
+  });
   eventBusService.onRoomsChanged(() =>
     WsSendUtil.broadcast(sockets, { type: 'sessions', rooms: sessionService.list() }),
   );
@@ -179,6 +183,8 @@ function dispatch(
       return options.accountController.rename(socket, event);
     case 'account_remove':
       return options.accountController.remove(socket, event);
+    case 'account_switch':
+      return options.accountController.switch(socket, event);
     case 'account_login':
       return options.accountController.login(socket, event);
     case 'account_login_cancel':

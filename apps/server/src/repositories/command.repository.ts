@@ -1,7 +1,7 @@
 import { open, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { SlashCommandEntry } from '@claude-office/shared';
-import { HOME_DIR } from '@/configs/app.config.ts';
+import type { Account, SlashCommandEntry } from '@claude-office/shared';
+import { AccountEnvUtil } from '@/utils/account-env.util.ts';
 
 type Frontmatter = Record<string, string>;
 
@@ -10,8 +10,8 @@ export class CommandRepository {
   private static readonly maxDepth = 5;
   private static readonly maxFilesPerRoot = 500;
 
-  async scanDiskCommands(folder: string): Promise<SlashCommandEntry[]> {
-    const roots = [join(folder, '.claude'), join(HOME_DIR, '.claude')];
+  async scanDiskCommands(folder: string, account: Account): Promise<SlashCommandEntry[]> {
+    const roots = [join(folder, '.claude'), AccountEnvUtil.configDir(account)];
     const found: SlashCommandEntry[] = [];
     for (const root of roots) {
       found.push(...(await this.scanCommands(join(root, 'commands'))));

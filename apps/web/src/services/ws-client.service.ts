@@ -1,4 +1,9 @@
-import { parseServerEvent, type ClientEvent, type ServerEvent } from '@claude-office/shared';
+import {
+  parseServerEvent,
+  type Account,
+  type ClientEvent,
+  type ServerEvent,
+} from '@claude-office/shared';
 import { INITIAL_BACKOFF_MS, MAX_BACKOFF_MS, buildWsUrl } from '@/configs/ws.config';
 import { useAccountsStore } from '@/hooks/store/useAccountsStore';
 import { useArchivedStore } from '@/hooks/store/useArchivedStore';
@@ -9,8 +14,18 @@ import { useCodeViewerStore } from '@/hooks/store/useCodeViewerStore';
 import { useConnectionStore } from '@/hooks/store/useConnectionStore';
 import { useHistoryStore } from '@/hooks/store/useHistoryStore';
 import { useMcpStore } from '@/hooks/store/useMcpStore';
+import { useSessionInfoStore } from '@/hooks/store/useSessionInfoStore';
+import { useSubagentDetailsStore } from '@/hooks/store/useSubagentDetailsStore';
 import { useSessionsStore } from '@/hooks/store/useSessionsStore';
 import { useUsageLimitStore } from '@/hooks/store/useUsageLimitStore';
+
+function activeAccountChanged(next: Account[]): boolean {
+  const { loaded, accounts } = useAccountsStore.getState();
+  if (!loaded) return false;
+  const before = accounts.find((account) => account.isActive)?.id;
+  const after = next.find((account) => account.isActive)?.id;
+  return before !== after;
+}
 
 class WsClientService {
   private activeSocket: WebSocket | null = null;
@@ -102,6 +117,13 @@ class WsClientService {
           useArchivedStore.getState().setRooms(event.rooms);
           break;
         case 'accounts':
+          if (activeAccountChanged(event.accounts)) {
+            sessions.select(null);
+            useMcpStore.getState().closePanel();
+            useSessionInfoStore.getState().close();
+            useCodeViewerStore.getState().close();
+            useSubagentDetailsStore.getState().closeDetails();
+          }
           useAccountsStore.getState().setAccounts(event.accounts);
           break;
         case 'account_status':
